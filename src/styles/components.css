@@ -316,12 +316,10 @@
 }
 
 .section-title {
-  margin: var(--space-4) 0 var(--space-2);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--color-text-muted);
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: var(--fs-3);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
 }
 
 .field-label {
@@ -420,8 +418,6 @@
   padding: var(--space-2) var(--space-3) var(--space-1);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--color-text-muted);
 }
 
@@ -483,7 +479,8 @@
   color: var(--color-text-muted);
 }
 
-/* Building number badge in the category color. */
+/* Building number in lists and search results: the same navy plate as the
+   building sign (the map keeps its category-coloured markers). */
 .combo-number,
 .number-badge {
   display: inline-grid;
@@ -492,16 +489,13 @@
   height: 28px;
   padding: 0 6px;
   flex-shrink: 0;
-  border-radius: var(--radius-pill);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-bold);
-  color: #fff;
-  background: var(--badge-color, var(--cat-other-stroke));
-}
-
-:root[data-theme='dark'] .combo-number,
-:root[data-theme='dark'] .number-badge {
-  color: #0a1120;
+  border-radius: var(--radius-plate);
+  font-size: var(--fs-2);
+  font-weight: var(--font-weight-heavy);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--plate-fg);
+  background: var(--plate-bg);
 }
 
 [data-category='academic'] {
@@ -927,7 +921,7 @@ button.chip:active {
 
 @media (min-width: 900px) {
   .toast-region {
-    left: calc(var(--sidebar-width) + (100vw - var(--sidebar-width)) / 2);
+    left: calc(var(--rail-width) + var(--sidebar-width) + (100vw - var(--rail-width) - var(--sidebar-width)) / 2);
   }
 }
 
@@ -1104,87 +1098,45 @@ button.chip:active {
 /* ---------- Building panel ---------- */
 
 .building-panel {
-  animation: slide-in var(--duration-slow) var(--ease-out);
-}
-
-@keyframes slide-in {
-  from {
-    opacity: 0;
-    transform: translateX(-12px);
-  }
+  /* Sections are separated by space and a hairline, not boxed into cards. */
+  --panel-gap: var(--space-6);
 }
 
 .building-back {
   margin: 0 0 var(--space-2) calc(-1 * var(--space-2));
 }
 
+/* Photo runs edge to edge of the panel; the number plate overlaps its foot. */
+.building-photo,
+.building-figure {
+  margin-inline: calc(-1 * var(--panel-pad, var(--space-5)));
+}
+
+.building-figure .building-photo {
+  margin-inline: 0;
+}
+
 .building-photo {
   display: block;
-  width: 100%;
-  aspect-ratio: 16 / 7;
+  width: calc(100% + 2 * var(--panel-pad, var(--space-5)));
+  height: 200px;
   object-fit: cover;
-  border-radius: var(--radius-lg);
-  margin-bottom: var(--space-4);
+  border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
 }
 
-.building-photo.is-placeholder {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  overflow: hidden;
-  color: var(--badge-color);
-  background:
-    radial-gradient(
-      circle at 85% 15%,
-      color-mix(in srgb, var(--badge-color) 26%, transparent),
-      transparent 55%
-    ),
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--badge-color) 16%, var(--color-surface)),
-      var(--color-surface-2)
-    );
-  border: 1px solid color-mix(in srgb, var(--badge-color) 25%, transparent);
+.building-figure .building-photo {
+  width: 100%;
 }
 
-.placeholder-art {
-  position: absolute;
-  top: var(--space-3);
-  right: var(--space-4);
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  opacity: 0.9;
+.building-figure img.building-photo {
+  height: 200px; /* the width/height attributes only reserve space */
 }
 
-.placeholder-number {
-  font-size: 44px;
-  font-weight: var(--font-weight-bold);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-
-.placeholder-text {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-
-.placeholder-name {
-  font-size: var(--font-size-md, 1rem);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-text);
-  overflow-wrap: anywhere;
-}
-
-.placeholder-note {
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-text-muted);
+@media (min-width: 900px) {
+  .building-photo,
+  .building-figure img.building-photo {
+    height: 240px;
+  }
 }
 
 .building-photo.is-small {
@@ -1192,34 +1144,85 @@ button.chip:active {
   background: var(--color-surface-2);
 }
 
-.building-figure img.building-photo {
-  height: auto; /* the width/height attributes only reserve space */
+/* No photo yet: a short navy band; the plate below carries the number. */
+.building-photo.is-placeholder {
+  height: 140px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--panel-pad, var(--space-5)) var(--space-8);
+  overflow: hidden;
+  color: #ffffff;
+  background: var(--plate-bg);
 }
 
-.building-badges {
+.placeholder-art {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--panel-pad, var(--space-5));
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  margin-bottom: var(--space-2);
+  opacity: 0.35;
 }
 
-.category-badge {
-  display: inline-flex;
-  align-items: center;
-  height: 24px;
-  padding: 0 10px;
-  border-radius: var(--radius-pill);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  color: var(--badge-color);
-  background: color-mix(in srgb, var(--badge-color) 14%, transparent);
+.placeholder-number {
+  display: none;
+  font-size: 88px;
+  font-weight: var(--font-weight-heavy);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.placeholder-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  opacity: 0;
+  /* The name is in the header just below; keep it for screen readers only. */
+}
+
+.placeholder-name,
+.placeholder-note {
+  font-size: var(--fs-1);
+}
+
+.building-header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.building-header.has-plate {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  margin-top: -28px; /* half the plate sits over the photo */
+}
+
+.building-header.has-plate .building-title {
+  padding-top: 32px;
+}
+
+.building-header .plate-lg {
+  box-shadow: 0 0 0 4px var(--color-surface);
+  position: relative;
 }
 
 .building-name {
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: -0.015em;
-  line-height: 1.3;
+  font-size: var(--fs-6);
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+@media (min-width: 900px) {
+  .building-name {
+    font-size: var(--fs-7);
+  }
 }
 
 .building-name:focus {
@@ -1229,20 +1232,37 @@ button.chip:active {
 .building-alt-name {
   margin-top: 2px;
   color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
+  font-size: var(--fs-3);
 }
 
+.building-category {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--fs-2);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Start / Go / zoom: a bar pinned to the bottom of the panel. */
 .building-actions {
+  position: sticky;
+  bottom: calc(-1 * var(--space-8));
+  z-index: 1;
   display: grid;
   grid-template-columns: 1fr 1fr 44px;
   gap: var(--space-2);
-  margin: var(--space-4) 0;
+  margin: var(--panel-gap) calc(-1 * var(--panel-pad, var(--space-5))) calc(-1 * var(--space-8));
+  padding: var(--space-3) var(--panel-pad, var(--space-5)) var(--space-4);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
 }
 
 .building-actions .btn {
   min-width: 0;
   padding: 0 var(--space-2);
-  font-size: var(--font-size-sm);
+  font-size: var(--fs-2);
 }
 
 .building-actions .route-dot {
@@ -1254,21 +1274,19 @@ button.chip:active {
 .building-zoom {
   width: 44px;
   height: 40px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   border: 1px solid var(--color-border-strong);
 }
 
+/* Floors and hours: two quiet facts under the name, not boxed tiles. */
 .facts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-2);
-  margin: 0 0 var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: var(--space-4) 0 0;
 }
 
 .fact {
-  padding: var(--space-3);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-2);
   min-width: 0;
 }
 
@@ -1276,16 +1294,43 @@ button.chip:active {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: var(--font-size-xs);
+  font-size: var(--fs-1);
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-muted);
 }
 
 .fact dd {
   margin: 2px 0 0;
-  font-size: var(--font-size-sm);
+  font-size: var(--fs-2);
   font-weight: var(--font-weight-semibold);
   overflow-wrap: anywhere;
+}
+
+.building-panel .section-title {
+  margin-top: 0;
+  padding-top: var(--panel-gap);
+  border-top: 1px solid var(--color-border);
+}
+
+.building-panel > section:first-of-type .section-title,
+.building-panel .room-card + section .section-title {
+  margin-top: var(--panel-gap);
+}
+
+/* Opening a building: its header rises into place once. */
+@media (prefers-reduced-motion: no-preference) {
+  .building-header,
+  .building-photo,
+  .building-figure {
+    animation: rise-in 240ms var(--ease-out);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
 .building-description {
@@ -1501,16 +1546,21 @@ a.item-title:hover {
 }
 
 .building-figure {
-  margin: 0 0 var(--space-4);
+  position: relative;
+  margin-block: 0;
 }
 
-.building-figure .building-photo {
-  margin-bottom: var(--space-1);
-}
-
+/* The credit sits on the photo, so the plate can overlap the photo's foot. */
 .photo-credit {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  max-width: calc(100% - 2 * var(--space-2));
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: rgba(8, 16, 32, 0.62);
+  color: #ffffff;
   font-size: 11px;
-  color: var(--color-text-subtle);
 }
 
 .photo-credit a {
@@ -1815,8 +1865,6 @@ a.item-title:hover {
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   color: var(--color-accent);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .next-class .btn {
@@ -1967,4 +2015,476 @@ a.item-title:hover {
 
 .status-info[data-status='estimated'] {
   color: var(--color-warning-text);
+}
+
+/* ---------- Navigation tabs (rail on desktop, tab bar on phones) ---------- */
+
+.nav-brand {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-1) 0 var(--space-6);
+}
+
+.nav-brand svg {
+  width: 44px;
+  height: 44px;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+@media (min-width: 900px) {
+  /* The mark moves to the rail; the header keeps the name. */
+  .app-header .brand-icon {
+    display: none;
+  }
+}
+
+.nav-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: var(--space-2) 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font: inherit;
+  font-size: var(--fs-1);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.nav-tab:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-tab[aria-selected='true'] {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 3px 0 0 var(--sky);
+}
+
+.nav-tab:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 2px;
+}
+
+@media (max-width: 899.98px) {
+  .nav-brand {
+    display: none;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 0;
+    height: 60px;
+    margin: 0;
+  }
+
+  .nav-tab {
+    flex: 1;
+    justify-content: center;
+    color: var(--color-text-muted);
+    border-radius: 0;
+  }
+
+  .nav-tab:hover {
+    color: var(--color-text);
+    background: transparent;
+  }
+
+  .nav-tab[aria-selected='true'] {
+    color: var(--color-primary);
+    background: transparent;
+    box-shadow: inset 0 3px 0 var(--sky);
+  }
+}
+
+/* Switching tabs or opening a building: the new view fades in. */
+@media (prefers-reduced-motion: no-preference) {
+  .view:not([hidden]) {
+    animation: view-in 160ms var(--ease-out);
+  }
+}
+
+@keyframes view-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Building number plate (the campus sign) ---------- */
+
+.plate {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-plate);
+  background: var(--plate-bg);
+  color: var(--plate-fg);
+  font-weight: var(--font-weight-heavy);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.plate-sm {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  font-size: var(--fs-2);
+}
+
+.plate-lg {
+  min-width: 56px;
+  height: 56px;
+  padding: 0 10px;
+  font-size: var(--fs-6);
+  border-radius: calc(var(--radius-plate) + 2px);
+}
+
+/* ---------- Explore: today ---------- */
+
+.today {
+  padding: var(--space-1) 0 var(--space-4);
+}
+
+.today-date {
+  margin: 0;
+  font-size: var(--fs-5);
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: -0.01em;
+}
+
+.today-status {
+  margin: 2px 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--fs-2);
+  font-weight: var(--font-weight-semibold);
+}
+
+.next-class-card {
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--plate-bg);
+  color: var(--plate-fg);
+}
+
+.next-class-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.next-class-when {
+  font-size: var(--fs-2);
+  font-weight: var(--font-weight-semibold);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.next-class-time {
+  font-size: var(--fs-6);
+  font-weight: var(--font-weight-heavy);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.next-class-name {
+  margin: var(--space-1) 0 var(--space-3);
+  font-size: var(--fs-4);
+  font-weight: var(--font-weight-bold);
+}
+
+.next-class-place {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-2);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.next-class-place > span:not(.plate) {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The plate inside the navy card flips to a white sign with a navy numeral. */
+.next-class-card .plate {
+  background: #ffffff;
+  color: #0b2a5b;
+}
+
+.btn-on-navy {
+  background: #ffffff;
+  color: #0b2a5b;
+  border-color: transparent;
+}
+
+.btn-on-navy:hover {
+  background: #e2f2fb;
+}
+
+/* Phones: the sheet is often half open, so a bar pinned to its bottom edge
+   would sit off-screen. Start/Go go back under the building's name. */
+@media (max-width: 899.98px) {
+  .building-panel {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .building-panel > * {
+    order: 3;
+  }
+
+  .building-panel > .building-back,
+  .building-panel > .building-photo,
+  .building-panel > .building-figure,
+  .building-panel > .building-header {
+    order: 1;
+  }
+
+  .building-panel > .building-actions {
+    order: 2;
+    position: static;
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .nav-tab:focus-visible {
+    outline-color: var(--color-primary);
+  }
+}
+
+/* ---------- Photo gallery (several photos) ---------- */
+
+.building-gallery {
+  position: relative;
+  margin-inline: calc(-1 * var(--panel-pad, var(--space-5)));
+}
+
+.gallery-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+}
+
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-track:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.gallery-track > .building-figure,
+.gallery-track > .building-photo {
+  flex: 0 0 100%;
+  margin-inline: 0;
+  scroll-snap-align: start;
+}
+
+.gallery-track .building-photo {
+  width: 100%;
+  border-radius: 0;
+}
+
+.gallery-count {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-3);
+  transform: translateX(-50%);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: rgba(8, 16, 32, 0.62);
+  color: #ffffff;
+  font-size: var(--fs-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.gallery-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.9);
+  color: #0b2a5b;
+  cursor: pointer;
+  box-shadow: var(--shadow-float);
+}
+
+.gallery-btn.is-prev {
+  left: var(--space-2);
+}
+
+.gallery-btn.is-next {
+  right: var(--space-2);
+}
+
+@media (hover: none) {
+  .gallery-btn {
+    display: none; /* swipe instead */
+  }
+}
+
+/* ---------- Classes: week grid and transfers ---------- */
+
+#timetable:not(:empty) {
+  margin-bottom: var(--space-6);
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.week-label {
+  display: block;
+  text-align: center;
+  font-size: var(--fs-1);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+}
+
+.week-col {
+  position: relative;
+  height: 320px;
+  margin-top: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+}
+
+.week-class {
+  position: absolute;
+  inset-inline: 2px;
+  overflow: hidden;
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: var(--plate-bg);
+  color: var(--plate-fg);
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.week-time {
+  display: block;
+  font-weight: var(--font-weight-heavy);
+  font-variant-numeric: tabular-nums;
+}
+
+.week-name {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.transfer-list,
+.room-results,
+.catalog-results {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.transfer,
+.room-result,
+.catalog-hit {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.transfer .item-meta,
+.catalog-hit .item-meta {
+  grid-column: 1;
+}
+
+.transfer-status {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  font-size: var(--fs-1);
+  font-weight: var(--font-weight-bold);
+}
+
+.transfer.is-ok .transfer-status {
+  color: var(--color-success);
+}
+
+.transfer.is-tight .transfer-status {
+  color: var(--color-warning-text);
+}
+
+.transfer.is-late .transfer-status {
+  color: var(--color-danger);
+}
+
+.room-result {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+.room-result .plate {
+  grid-row: 1 / 3;
+}
+
+.catalog-search {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}
+
+.notice {
+  margin: var(--space-2) 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+  font-size: var(--fs-2);
+}
+
+.occupancy {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--fs-2);
+  font-weight: var(--font-weight-semibold);
+}
+
+#rooms-view .field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
 }

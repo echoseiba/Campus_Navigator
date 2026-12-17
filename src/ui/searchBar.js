@@ -1,5 +1,5 @@
 
-import { subscribe } from '../state.js';
+import { getState, subscribe } from '../state.js';
 import { localize, t, translate } from '../i18n/index.js';
 import { buildSearchIndex, roomCodeEntry, search } from '../utils/search.js';
 import { buildPrefixTable } from '../utils/roomCode.js';
@@ -9,14 +9,16 @@ import { createCombobox } from './combobox.js';
  * @param {Object} options
  * @param {HTMLElement} options.container
  * @param {object} options.campus
- * @param {object[]} options.courses
  * @param {(entry: import('../utils/search.js').SearchEntry) => void} options.onResult
  */
-export function createSearchBar({ container, campus, courses, onResult }) {
-  const index = buildSearchIndex(campus, courses, (key) => ({
-    en: translate('en', key),
-    ko: translate('ko', key),
-  }));
+export function createSearchBar({ container, campus, onResult }) {
+  // Rebuilt when the course catalog arrives (it loads after the map).
+  const buildIndex = () =>
+    buildSearchIndex(campus, getState().courses, (key) => ({
+      en: translate('en', key),
+      ko: translate('ko', key),
+    }));
+  let index = buildIndex();
 
   const prefixTable = buildPrefixTable(campus.buildings);
 
@@ -70,6 +72,7 @@ export function createSearchBar({ container, campus, courses, onResult }) {
 
   render();
   subscribe((state, changed) => {
+    if (changed.includes('courses')) index = buildIndex();
     if (changed.includes('lang')) render();
   });
 

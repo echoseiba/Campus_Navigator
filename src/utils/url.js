@@ -1,5 +1,3 @@
-
-
 /**
  * Reads the route parameters from the current URL.
  * @param {string} [search=location.search]
@@ -70,4 +68,28 @@ export async function copyToClipboard(text) {
     area.remove();
     return ok;
   }
+}
+
+/**
+ * Reads the debug ?now= parameter as Seoul time: "2027-03-10" or
+ * "2027-03-10T10:00". Returns null when absent or not a real date.
+ * @param {string} [search=location.search]
+ * @returns {Date|null}
+ */
+export function readNowParam(search = window.location.search) {
+  const value = new URLSearchParams(search).get('now') ?? '';
+  const match = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/.exec(value.trim());
+  if (!match) return null;
+  const [, y, mo, d, h = '00', mi = '00'] = match;
+  const date = new Date(`${y}-${mo}-${d}T${h}:${mi}:00+09:00`);
+  if (Number.isNaN(date.getTime())) return null;
+  // Reject dates the parser rolled over (e.g. 02-30 → 03-02).
+  const seoul = new Date(date.getTime() + 9 * 3600_000);
+  const same =
+    seoul.getUTCFullYear() === Number(y) &&
+    seoul.getUTCMonth() + 1 === Number(mo) &&
+    seoul.getUTCDate() === Number(d) &&
+    seoul.getUTCHours() === Number(h) &&
+    seoul.getUTCMinutes() === Number(mi);
+  return same ? date : null;
 }

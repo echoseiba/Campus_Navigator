@@ -5,15 +5,17 @@ import { el } from '../utils/dom.js';
 import { buildPrefixTable, parseRoomCode } from '../utils/roomCode.js';
 import { createIcon } from './icons.js';
 import { reportUrl } from '../config.js';
+import { describeHours } from '../utils/hours.js';
+import { semesterPhase } from '../utils/semester.js';
+import { now } from '../utils/clock.js';
 
 /**
  * @param {Object} options
  * @param {HTMLElement} options.container The info view element.
- * @param {HTMLElement} options.routeView The route view, hidden while the panel is open.
  * @param {object} options.campus
  * @param {(id: string, highlight?: object|null) => void} options.openBuilding
  */
-export function createInfoPanel({ container, routeView, campus, openBuilding }) {
+export function createInfoPanel({ container, campus, openBuilding }) {
   const info = campus.info;
   const buildingsById = new Map(campus.buildings.map((b) => [b.id, b]));
   const prefixes = buildPrefixTable(campus.buildings);
@@ -66,14 +68,12 @@ export function createInfoPanel({ container, routeView, campus, openBuilding }) 
       el('span', { class: 'item-title', text: localize(item) }),
       place(item.location),
       item.phone ? el('span', { class: 'item-meta' }, phone(item.phone)) : null,
-      item.hours ? el('span', { class: 'item-meta', text: localize(item.hours) }) : null,
+      officeHours(item.hours),
     );
   }
 
   function render() {
     const open = getState().infoOpen && Boolean(info);
-    container.hidden = !open;
-    routeView.hidden = open || Boolean(getState().selectedBuilding);
     if (!open) {
       container.replaceChildren();
       return;
@@ -263,8 +263,17 @@ export function createInfoPanel({ container, routeView, campus, openBuilding }) 
         ),
       ),
     );
-    heading.focus({ preventScroll: true });
+    focusHeading(heading);
     container.closest('.sheet-content')?.scrollTo({ top: 0 });
+  }
+
+  /**
+   * Moves focus to the page heading (e.g. Info ↔ About), but not while the
+   * person is using the tabs or settings: arrow keys must stay in the tab list.
+   */
+  function focusHeading(heading) {
+    if (document.activeElement?.closest('.nav, .header-actions')) return;
+    heading.focus({ preventScroll: true });
   }
 
   function reportLink(subject, body) {
@@ -428,7 +437,7 @@ export function createInfoPanel({ container, routeView, campus, openBuilding }) 
         ),
       ),
     );
-    heading.focus({ preventScroll: true });
+    focusHeading(heading);
     container.closest('.sheet-content')?.scrollTo({ top: 0 });
   }
 
@@ -469,10 +478,6 @@ export function createInfoPanel({ container, routeView, campus, openBuilding }) 
   }
 
   subscribe((state, changed) => {
-    if (changed.includes('selectedBuilding') && state.selectedBuilding && state.infoOpen) {
-      setState({ infoOpen: false });
-      return;
-    }
     if (
       changed.includes('infoOpen') ||
       (state.infoOpen && (changed.includes('lang') || changed.includes('infoPage')))
@@ -493,4 +498,10 @@ export function createInfoPanel({ container, routeView, campus, openBuilding }) 
       setState({ selectedBuilding: null, highlight: null, infoOpen: true, infoPage: page }),
     close,
   };
+}
+
+/** Office hours for today's semester phase, or null when there are none. */
+function officeHours(hours) {
+  const text = describeHours(hours, semesterPhase(getState().semesters, now()).phase, t, localize);
+  return text ? el('span', { class: 'item-meta', text }) : null;
 }

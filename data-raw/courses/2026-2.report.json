@@ -1,0 +1,65 @@
+{
+  "rows": 3402,
+  "courses": 2777,
+  "unreadableTimes": [
+    "목21,22,23,24,25,26,27,28,29,30,31,32(항공-216)"
+  ],
+  "unresolvedRooms": [
+    {
+      "room": "임상실습",
+      "count": 29
+    },
+    {
+      "room": "외부실습",
+      "count": 9
+    },
+    {
+      "room": "교수연구실",
+      "count": 7
+    },
+    {
+      "room": "송-121A",
+      "count": 5
+    },
+    {
+      "room": "실습실",
+      "count": 4
+    },
+    {
+      "room": "송-121C",
+      "count": 2
+    },
+    {
+      "room": "AI바이오공",
+      "count": 1
+    },
+    {
+      "room": "AI품질분석",
+      "count": 1
+    },
+    {
+      "room": "병원사회및",
+      "count": 1
+    },
+    {
+      "room": "병원산부인",
+      "count": 1
+    },
+    {
+      "room": "병원소아청",
+      "count": 1
+    },
+    {
+      "room": "병원영상의",
+      "count": 1
+    },
+    {
+      "room": "병원외과",
+      "count": 1
+    },
+    {
+      "room": "병원정신건",
+      "count": 1
+    }
+  ]
+}

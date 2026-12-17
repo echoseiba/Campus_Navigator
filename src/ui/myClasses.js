@@ -1,15 +1,8 @@
-
-import { getState, subscribe } from '../state.js';
+import { getState, setState, subscribe } from '../state.js';
 import { localize, t } from '../i18n/index.js';
 import { el } from '../utils/dom.js';
 import { buildPrefixTable, parseRoomCode } from '../utils/roomCode.js';
-import {
-  loadClasses,
-  nextClass,
-  saveClasses,
-  sortClasses,
-  validateClass,
-} from '../utils/classes.js';
+import { loadClasses, saveClasses, sortClasses, validateClass } from '../utils/classes.js';
 import { createIcon } from './icons.js';
 import { showToast } from './toast.js';
 
@@ -20,20 +13,22 @@ const DAYS = [1, 2, 3, 4, 5, 6, 0];
  * @param {Object} options
  * @param {HTMLElement} options.container
  * @param {object} options.campus
- * @param {(buildingId: string, room: object) => void} options.routeTo Route to a class's building.
  * @param {(buildingId: string, room: object) => void} options.openRoom Open the building at that room.
  */
-export function createMyClasses({ container, campus, routeTo, openRoom }) {
+export function createMyClasses({ container, campus, openRoom }) {
   const buildingsById = new Map(campus.buildings.map((b) => [b.id, b]));
   const prefixes = buildPrefixTable(campus.buildings);
   let classes = loadClasses();
   let formOpen = false;
-  let open = classes.length > 0;
+  let open = true; // it has its own tab now
 
-  const parse = (room) => parseRoomCode(room, prefixes);
+  // Catalog rooms such as "하-224" carry their building from the course build.
+  const parse = (room, item) =>
+    parseRoomCode(room, prefixes) ??
+    (item?.buildingId ? { buildingId: item.buildingId, room: null, floorLabel: null } : null);
 
   function placeText(item) {
-    const parsed = parse(item.room);
+    const parsed = parse(item.room, item);
     const building = parsed && buildingsById.get(parsed.buildingId);
     return building
       ? `${item.room} · ${localize(building.name)}${parsed.floorLabel ? ` · ${parsed.floorLabel}` : ''}`
@@ -47,47 +42,8 @@ export function createMyClasses({ container, campus, routeTo, openRoom }) {
   function persist(next) {
     classes = sortClasses(next);
     if (!saveClasses(classes)) showToast(t('classes.notSaved'), { type: 'error' });
+    setState({ myClasses: classes });
     render();
-  }
-
-  function nextCard() {
-    const next = nextClass(classes);
-    if (!next) return null;
-    const { item } = next;
-    const parsed = parse(item.room);
-    const status = next.ongoing
-      ? t('classes.now')
-      : next.daysAhead === 0
-        ? t('classes.inMinutes', {
-            time:
-              next.minutesUntil < 60
-                ? t('classes.minutes', { n: next.minutesUntil })
-                : t('classes.hours', { n: Math.round(next.minutesUntil / 6) / 10 }),
-          })
-        : t(`classes.day.${item.day}`);
-    return el(
-      'div',
-      { class: 'next-class' },
-      el(
-        'div',
-        { class: 'item-body' },
-        el('span', { class: 'next-class-label', text: `${t('classes.next')} · ${status}` }),
-        el('span', { class: 'item-title', text: item.name }),
-        el('span', { class: 'item-meta', text: `${item.start}–${item.end} · ${placeText(item)}` }),
-      ),
-      parsed
-        ? el(
-            'button',
-            {
-              class: 'btn btn-primary btn-sm',
-              type: 'button',
-              onClick: () => routeTo(parsed.buildingId, parsed),
-            },
-            createIcon('walk', { size: 16 }),
-            getState().from ? t('classes.route') : t('classes.show'),
-          )
-        : null,
-    );
   }
 
   function list() {
@@ -98,7 +54,7 @@ export function createMyClasses({ container, campus, routeTo, openRoom }) {
       'ul',
       { class: 'class-list' },
       classes.map((item) => {
-        const parsed = parse(item.room);
+        const parsed = parse(item.room, item);
         return el(
           'li',
           { class: 'class-item' },
@@ -220,6 +176,77 @@ export function createMyClasses({ container, campus, routeTo, openRoom }) {
     );
   }
 
+  /** Search this semester's catalog and add a course's meetings in one go. */
+  function catalogSearch() {
+    const results = el('ul', { class: 'catalog-results' });
+    const input = el('input', {
+      class: 'input',
+      type: 'search',
+      placeholder: t('classes.catalogPlaceholder'),
+      'aria-label': t('classes.fromCatalog'),
+      onInput: () => {
+        const q = input.value.trim().toLowerCase().replace(/\s+/g, '');
+        if (q.length < 2) return results.replaceChildren();
+        const hits = getState()
+          .courses.filter((c) =>
+            [c.id, c.name?.ko, c.professor].some((v) =>
+              v?.toLowerCase().replace(/\s+/g, '').includes(q),
+            ),
+          )
+          .filter((c) => c.meetings.length)
+          .slice(0, 8);
+        results.replaceChildren(
+          ...(hits.length
+            ? hits.map((c) =>
+                el(
+                  'li',
+                  {},
+                  el(
+                    'button',
+                    { class: 'catalog-hit', type: 'button', onClick: () => addCourse(c) },
+                    el('span', { class: 'item-title', text: `${c.name.ko} · ${c.id}` }),
+                    el('span', {
+                      class: 'item-meta',
+                      text: [
+                        c.professor,
+                        ...c.meetings.map((m) => `${t(`classes.day.${m.day}`)} ${m.start}`),
+                      ]
+                        .filter(Boolean)
+                        .join(' · '),
+                    }),
+                  ),
+                ),
+              )
+            : [el('li', { class: 'muted', text: t('classes.catalogNone') })]),
+        );
+      },
+    });
+    return el(
+      'div',
+      { class: 'catalog-search' },
+      el('span', { class: 'field-label', text: t('classes.fromCatalog') }),
+      input,
+      results,
+    );
+  }
+
+  function addCourse(course) {
+    const semester = getState().courseSemester?.id ?? null;
+    const items = course.meetings.map((m, i) => ({
+      id: `c${Date.now().toString(36)}${i}`,
+      name: course.name.ko,
+      room: m.room ?? '',
+      buildingId: m.buildingId ?? null,
+      day: m.day,
+      start: m.start,
+      end: m.end,
+      course: course.id,
+      semester,
+    }));
+    persist([...classes.filter((c) => c.course !== course.id), ...items.filter((x) => x.room)]);
+    showToast(t('classes.added', { name: course.name.ko }), { type: 'success' });
+  }
+
   function render() {
     const details = el(
       'details',
@@ -239,8 +266,8 @@ export function createMyClasses({ container, campus, routeTo, openRoom }) {
           ? el('span', { class: 'building-list-count', text: String(classes.length) })
           : null,
       ),
-      nextCard(),
       list(),
+      getState().courses.length ? catalogSearch() : null,
       formOpen
         ? form()
         : el(
@@ -263,12 +290,10 @@ export function createMyClasses({ container, campus, routeTo, openRoom }) {
   }
 
   subscribe((state, changed) => {
-    if (changed.includes('lang') || changed.includes('from')) render();
+    if (changed.includes('lang') || changed.includes('courses')) render();
   });
-  // Keep "in 20 min" current while the page stays open.
-  setInterval(() => {
-    if (classes.length && !formOpen) render();
-  }, 60_000);
 
+  // The Explore tab's "next class" card reads the list from the state.
+  setState({ myClasses: classes });
   render();
 }

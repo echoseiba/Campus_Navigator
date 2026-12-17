@@ -139,7 +139,7 @@ export const GROUP_ORDER = ['building', 'course', 'room', 'department', 'facilit
 /**
  * Builds the search index from campus and course data.
  * @param {object} campus Parsed campus.json.
- * @param {object[]} courses Parsed courses.json.
+ * @param {object[]} courses Course list from src/data/courses/<semester>.json.
  * @param {(key: string) => {en: string, ko: string}} labelFor Returns both translations
  *        of a UI key (used for facility and POI type names).
  * @returns {SearchEntry[]}
@@ -226,18 +226,21 @@ export function buildSearchIndex(campus, courses, labelFor) {
     }
   }
 
+  // One entry per course section, opening the building of its first meeting
+  // with a known room (online-only and off-campus courses are left out).
   for (const course of courses ?? []) {
-    const building = buildingsById.get(course.building);
-    if (!building) continue;
+    const meeting = course.meetings?.find((m) => buildingsById.has(m.buildingId));
+    if (!meeting) continue;
+    const title = `${course.id} · ${course.name.ko}`;
     entries.push({
       type: 'course',
-      id: `course:${course.code}`,
-      buildingId: course.building,
-      title: { en: `${course.code} · ${course.name.en}`, ko: `${course.code} · ${course.name.ko}` },
-      subtitle: building.name,
-      room: course.room,
-      terms: [course.code, ...both(course.name)],
-      highlight: { type: 'course', value: course.code },
+      id: `course:${course.id}`,
+      buildingId: meeting.buildingId,
+      title: { en: title, ko: title },
+      subtitle: buildingsById.get(meeting.buildingId).name,
+      room: meeting.room,
+      terms: [course.id, course.code, course.name.ko, course.professor].filter(Boolean),
+      highlight: { type: 'course', value: course.id },
       icon: 'book',
     });
   }

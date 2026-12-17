@@ -13,12 +13,27 @@ const classes = [
     start: '10:30',
     end: '11:45',
   },
-  { id: 'b', name: 'Calculus', room: '5동 213B호', day: 4, start: '09:00', end: '10:15' },
-  { id: 'c', name: 'Korean', room: '서호관 206호', day: 1, start: '13:30', end: '14:45' },
+  {
+    id: 'b',
+    name: 'Calculus',
+    room: '5동 213B호',
+    day: 4,
+    start: '09:00',
+    end: '10:15',
+  },
+  {
+    id: 'c',
+    name: 'Korean',
+    room: '서호관 206호',
+    day: 1,
+    start: '13:30',
+    end: '14:45',
+  },
 ];
 
 // 2026-10-20 is a Tuesday.
-const at = (day, time) => new Date(`2026-10-${String(18 + day).padStart(2, '0')}T${time}:00`);
+// Times are campus (Seoul) times, whatever the device's time zone.
+const at = (day, time) => new Date(`2026-10-${String(18 + day).padStart(2, '0')}T${time}:00+09:00`);
 
 describe('toMinutes', () => {
   it('parses HH:MM', () => {
@@ -35,12 +50,15 @@ describe('validateClass', () => {
   });
 
   it('reports missing fields and impossible times', () => {
-    expect(validateClass({ name: '', room: '', day: 9, start: '11:00', end: '10:00' })).toEqual([
-      'classes.errorName',
-      'classes.errorRoom',
-      'classes.errorDay',
-      'classes.errorTime',
-    ]);
+    expect(
+      validateClass({
+        name: '',
+        room: '',
+        day: 9,
+        start: '11:00',
+        end: '10:00',
+      }),
+    ).toEqual(['classes.errorName', 'classes.errorRoom', 'classes.errorDay', 'classes.errorTime']);
   });
 });
 
@@ -67,6 +85,13 @@ describe('nextClass', () => {
 
   it('counts minutes until the class starts', () => {
     expect(nextClass(classes, at(2, '10:00')).minutesUntil).toBe(30);
+  });
+
+  it('uses Seoul time, not the device clock', () => {
+    // 02:00 UTC = Tuesday 11:00 in Seoul, during class 'a' (10:30–11:45).
+    const next = nextClass(classes, new Date('2026-10-20T02:00:00Z'));
+    expect(next.item.id).toBe('a');
+    expect(next.ongoing).toBe(true);
   });
 
   it('returns null without classes', () => {

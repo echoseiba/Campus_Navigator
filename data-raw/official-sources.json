@@ -630,6 +630,20 @@
       "title": "셔틀버스(무료)",
       "retrieved": "2026-10-23",
       "used_for": "Free shuttle bus operation and campus stop"
+    },
+    {
+      "id": "inha-calendar",
+      "url": "https://www.inha.ac.kr/kr/1908/subview.do",
+      "title": "학사 > 학사일정 > 연도별 학사일정",
+      "retrieved": "2026-12-17",
+      "used_for": "Semester start, midterm and final exam weeks, make-up week (data-raw/semesters/*.json)"
+    },
+    {
+      "id": "inha-campusmap-detail",
+      "url": "https://www.inha.ac.kr/kr/964/subview.do",
+      "title": "인하소개 > 캠퍼스 안내 > 건물안내 (per-building details via /campusMap/kr/getMap.do)",
+      "retrieved": "2026-12-17",
+      "used_for": "Official building photos (© Inha University, shown only with permission) and room directories (data-raw/official/campusmap.json)"
     }
   ]
 }
