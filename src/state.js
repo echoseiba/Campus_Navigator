@@ -11,7 +11,10 @@
 /**
  * @typedef {Object} AppState
  * @property {object|null} campus           Parsed campus.json.
- * @property {object[]} courses             Parsed courses.json.
+ * @property {object[]} myClasses           The user's saved classes (My Classes).
+ * @property {object[]} courses             Course catalog (src/data/courses/<id>.json), [] until loaded.
+ * @property {{id: string, current: boolean}|null} courseSemester Which catalog is loaded.
+ * @property {object[]} semesters           Parsed semesters.json (sorted by start).
  * @property {'en'|'ko'} lang               Current UI language.
  * @property {'light'|'dark'} theme         Effective color theme.
  * @property {string|null} from             Selected start building id.
@@ -26,6 +29,8 @@
  * @property {string[]} poiFilters          Amenity groups shown on the map.
  * @property {boolean} accessible           Step-free routes only (no stairs, step-free entrances).
  * @property {string|null} routeTarget      Place found by "nearest" (or the kind searched).
+ * @property {'explore'|'classes'|'info'} tab Main navigation tab.
+ * @property {string|null} returnTab   Tab to return to when the building panel closes.
  * @property {boolean} infoOpen             Whether the campus Info panel is open.
  * @property {'info'|'about'} infoPage      Which page of it.
  */
@@ -34,6 +39,9 @@
 const state = {
   campus: null,
   courses: [],
+  myClasses: [],
+  courseSemester: null,
+  semesters: [],
   lang: 'en',
   theme: 'light',
   from: null,
@@ -48,6 +56,8 @@ const state = {
   accessible: false,
   routeTarget: null,
   infoOpen: false,
+  tab: 'explore',
+  returnTab: null,
   infoPage: 'info',
 };
 

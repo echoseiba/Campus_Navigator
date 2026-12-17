@@ -1,0 +1,1474 @@
+{
+  "_note": "Official campus map (건물안내): building photos (© Inha University) and room directories.",
+  "source": "https://www.inha.ac.kr/kr/964/subview.do",
+  "retrieved": "2026-12-17",
+  "buildings": [
+    {
+      "seq": "1",
+      "name": "본관 1호관",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/temp_1564210506551100.jpg",
+      "photoFile": "data-raw/photos/official/seq-1.jpg",
+      "rooms": [
+        {
+          "code": "1-001B",
+          "name": "창업지원단"
+        },
+        {
+          "code": "1-024A",
+          "name": "노동조합"
+        },
+        {
+          "code": "1-101A",
+          "name": "사무처통합사무실(자산,구매,총무,시설안전팀)"
+        },
+        {
+          "code": "1-112",
+          "name": "국제처장실"
+        },
+        {
+          "code": "1-113",
+          "name": "총무부처장실"
+        },
+        {
+          "code": "1-114",
+          "name": "발전협력팀"
+        },
+        {
+          "code": "1-123",
+          "name": "교육혁신센터"
+        },
+        {
+          "code": "1-127",
+          "name": "입학처장실"
+        },
+        {
+          "code": "1-130A",
+          "name": "입학처 통합사무실"
+        },
+        {
+          "code": "1-140A",
+          "name": "재무팀"
+        },
+        {
+          "code": "1-141A",
+          "name": "교무부처장실"
+        },
+        {
+          "code": "1-141B",
+          "name": "교원인사팀장실"
+        },
+        {
+          "code": "1-142",
+          "name": "교원인사팀"
+        },
+        {
+          "code": "1-211",
+          "name": "교무1부처장실"
+        },
+        {
+          "code": "1-212",
+          "name": "교무처장실"
+        },
+        {
+          "code": "1-213",
+          "name": "사무처장실"
+        },
+        {
+          "code": "1-214",
+          "name": "대외협력처장"
+        },
+        {
+          "code": "1-216",
+          "name": "이사장실"
+        },
+        {
+          "code": "1-218",
+          "name": "총장비서실"
+        },
+        {
+          "code": "1-220",
+          "name": "총장실"
+        },
+        {
+          "code": "1-223",
+          "name": "교학부총장실"
+        },
+        {
+          "code": "1-225",
+          "name": "부총장 비서실"
+        },
+        {
+          "code": "1-227",
+          "name": "대외부총장실"
+        },
+        {
+          "code": "1-232",
+          "name": "산학협력팀"
+        },
+        {
+          "code": "1-234",
+          "name": "연구처장실 겸 산학협력단장실"
+        },
+        {
+          "code": "1-238A",
+          "name": "기술사업팀"
+        },
+        {
+          "code": "1-314",
+          "name": "대학원장실"
+        },
+        {
+          "code": "1-317",
+          "name": "대학원행정실"
+        },
+        {
+          "code": "1-323A",
+          "name": "대학원부원장실"
+        },
+        {
+          "code": "1-323B",
+          "name": "대학원 융합과정"
+        },
+        {
+          "code": "1-325",
+          "name": "LINC+사업단"
+        },
+        {
+          "code": "1-327",
+          "name": "기획처장실"
+        },
+        {
+          "code": "1-330",
+          "name": "감사팀"
+        },
+        {
+          "code": "1-331",
+          "name": "기획1부처장실"
+        },
+        {
+          "code": "1-332",
+          "name": "전략기획팀 사무실"
+        },
+        {
+          "code": "1-336",
+          "name": "예산팀"
+        },
+        {
+          "code": "1-337",
+          "name": "기획2부처장실"
+        },
+        {
+          "code": "1-401A",
+          "name": "연구개발본부(연구지원팀,연구진흥팀,연구감사팀)"
+        },
+        {
+          "code": "1-416",
+          "name": "R&D전략정책센터"
+        },
+        {
+          "code": "1-418",
+          "name": "지역사회협력위원회"
+        },
+        {
+          "code": "1-421",
+          "name": "교육혁신센터장실"
+        },
+        {
+          "code": "1-422A",
+          "name": "교육효과성센터"
+        },
+        {
+          "code": "1-423",
+          "name": "연구개발본부장실"
+        },
+        {
+          "code": "1-425",
+          "name": "스마트캠퍼스추진단장실"
+        },
+        {
+          "code": "1-427",
+          "name": "캠퍼스공간팀"
+        },
+        {
+          "code": "1-511",
+          "name": "재단사무실(사용중)"
+        },
+        {
+          "code": "1-512A",
+          "name": "대학혁신지원사업단(22.02.28까지)"
+        },
+        {
+          "code": "1-517",
+          "name": "식품영양학과 전공사무실"
+        },
+        {
+          "code": "1-518",
+          "name": "의류디자인학과 전공사무실"
+        },
+        {
+          "code": "1-607",
+          "name": "I-GPS사업단(2017.05~2022.02)"
+        }
+      ]
+    },
+    {
+      "seq": "3",
+      "name": "60주년기념관",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/temp_1564300071703100.jpg",
+      "photoFile": "data-raw/photos/official/seq-3.jpg",
+      "rooms": [
+        {
+          "code": "60주년-033",
+          "name": "표준분석연구원 행정실"
+        },
+        {
+          "code": "60주년-035",
+          "name": "표준분석연구원장실"
+        },
+        {
+          "code": "60주년-208",
+          "name": "시설관리실 통합사무실"
+        },
+        {
+          "code": "60주년-328",
+          "name": "의학전문대학원 회의실"
+        },
+        {
+          "code": "60주년-329",
+          "name": "의학전문대학원 원장실 / 의과대학 학장실"
+        },
+        {
+          "code": "60주년-330",
+          "name": "의학전문대학원 행정실"
+        },
+        {
+          "code": "60주년-333",
+          "name": "교육연구지원실"
+        },
+        {
+          "code": "60주년-334",
+          "name": "의예과 사무실"
+        },
+        {
+          "code": "60주년-402",
+          "name": "연구&middot;학생부학장실"
+        },
+        {
+          "code": "60주년-801A",
+          "name": "화학공학과 사무실"
+        },
+        {
+          "code": "60주년-901A",
+          "name": "소프트웨어융합대학 행정실"
+        },
+        {
+          "code": "60주년-909",
+          "name": "소프트웨어융합대학 학과 사무실"
+        },
+        {
+          "code": "60주년-1301",
+          "name": "인하공학교육혁신센터 행정실(공학교육인증)"
+        },
+        {
+          "code": "60주년-1302",
+          "name": "인하공학교육혁신센터 행정실(혁신사업)"
+        },
+        {
+          "code": "60주년-1306",
+          "name": "교양교육지원실"
+        },
+        {
+          "code": "60주년-1307",
+          "name": "교수학습개발센터 행정실"
+        },
+        {
+          "code": "60주년-1308",
+          "name": "교수학습개발센터 원장실"
+        },
+        {
+          "code": "60주년-1309",
+          "name": "융합학부행정실"
+        },
+        {
+          "code": "60주년-1316",
+          "name": "유엔지속가능발전교육 인천센터(2018.1~2022.12)"
+        },
+        {
+          "code": "60주년-1319",
+          "name": "교양영어 수업준비실"
+        },
+        {
+          "code": "60주년-1321",
+          "name": "교양한국어 수업준비실"
+        },
+        {
+          "code": "60주년-1404",
+          "name": "정보통신처 자료처리실"
+        },
+        {
+          "code": "60주년-1405",
+          "name": "정보통신처 작업실"
+        },
+        {
+          "code": "60주년-1406",
+          "name": "정보통신처 부처장실"
+        },
+        {
+          "code": "60주년-1407",
+          "name": "정보통신처 처장실"
+        },
+        {
+          "code": "60주년-1408",
+          "name": "정보통신처 통합사무실(IT개발팀,IT서비스팀,IT인프라팀)"
+        },
+        {
+          "code": "60주년-1411",
+          "name": "IT상담실 & Help Center"
+        }
+      ]
+    },
+    {
+      "seq": "28",
+      "name": "2호관(2동)",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201703300127169390.jpg",
+      "photoFile": "data-raw/photos/official/seq-28.jpg",
+      "rooms": [
+        {
+          "code": "2E441",
+          "name": "환경공학과 사무실"
+        }
+      ]
+    },
+    {
+      "seq": "29",
+      "name": "2호관(2남)",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201703300135267460.jpg",
+      "photoFile": "data-raw/photos/official/seq-29.jpg",
+      "rooms": [
+        {
+          "code": "2S123",
+          "name": "방송기재관리실"
+        },
+        {
+          "code": "2S207",
+          "name": "사회인프라공학과 사무실"
+        },
+        {
+          "code": "2S212",
+          "name": "공과대학 및 공학대학원 행정사무실"
+        },
+        {
+          "code": "2S214",
+          "name": "공과대학 학장실"
+        },
+        {
+          "code": "2S215",
+          "name": "공학대학원장실"
+        },
+        {
+          "code": "2S231A",
+          "name": "생명공학과 사무실/바이오제약공학과 사무실"
+        },
+        {
+          "code": "2S231B",
+          "name": "에너지자원공학과 사무실"
+        },
+        {
+          "code": "2S235",
+          "name": "항공우주공학과 사무실"
+        },
+        {
+          "code": "2S318",
+          "name": "에너지자원특성화사업단 사무실"
+        },
+        {
+          "code": "2S413A",
+          "name": "건축학부 사무실"
+        }
+      ]
+    },
+    {
+      "seq": "30",
+      "name": "2호관(2북)",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201703300137570160.jpg",
+      "photoFile": "data-raw/photos/official/seq-30.jpg",
+      "rooms": [
+        {
+          "code": "2N291",
+          "name": "기계공학과 사무실"
+        },
+        {
+          "code": "2N477A",
+          "name": "산업경영공학과 사무실"
+        },
+        {
+          "code": "2N491A",
+          "name": "조선해양공학과(전공)사무실(A,B실 위치 바뀜)"
+        },
+        {
+          "code": "2N571",
+          "name": "고분자공학과 사무실"
+        },
+        {
+          "code": "2N579B",
+          "name": "스포츠레저섬유연구센터사무실"
+        },
+        {
+          "code": "2N694",
+          "name": "한영해양플랜트 사업단 행정실"
+        }
+      ]
+    },
+    {
+      "seq": "4",
+      "name": "4호관",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201505070704190130.jpg",
+      "photoFile": "data-raw/photos/official/seq-4.jpg",
+      "rooms": [
+        {
+          "code": "4-108B",
+          "name": "통신실"
+        },
+        {
+          "code": "4-302",
+          "name": "공간정보공학과(전공)사무실"
+        }
+      ]
+    },
+    {
+      "seq": "31",
+      "name": "5호관(5동)",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201703300150004800.jpg",
+      "photoFile": "data-raw/photos/official/seq-31.jpg",
+      "rooms": [
+        {
+          "code": "5E116B",
+          "name": "경비실(에스원상황실)"
+        },
+        {
+          "code": "5E209A",
+          "name": "바이오시스템융합학부행정실"
+        },
+        {
+          "code": "5E213B",
+          "name": "응용수학 연구소"
+        },
+        {
+          "code": "5E301B",
+          "name": "간호학과 사무실"
+        },
+        {
+          "code": "5E316A",
+          "name": "전공사무실"
+        },
+        {
+          "code": "5E317",
+          "name": "자연과학대학행정실 겸 기초과학연구소"
+        },
+        {
+          "code": "5E417B",
+          "name": "화학전공사무실"
+        }
+      ]
+    },
+    {
+      "seq": "32",
+      "name": "5호관(5서)",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201703300142448430.jpg",
+      "photoFile": "data-raw/photos/official/seq-32.jpg",
+      "rooms": [
+        {
+          "code": "5W554B",
+          "name": "스포츠과학과 전공사무실(구_생활체육)"
+        }
+      ]
+    },
+    {
+      "seq": "33",
+      "name": "5호관(5남)",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201703300148290200.jpg",
+      "photoFile": "data-raw/photos/official/seq-33.jpg",
+      "rooms": [
+        {
+          "code": "5S003",
+          "name": "교육용수조 행정사무실"
+        },
+        {
+          "code": "5S102",
+          "name": "학과사무실"
+        },
+        {
+          "code": "5S115",
+          "name": "전공 사무실"
+        },
+        {
+          "code": "5S145",
+          "name": "박물관 학예연구관 사용"
+        },
+        {
+          "code": "5S162",
+          "name": "네트웍장비실"
+        },
+        {
+          "code": "5S164",
+          "name": "교수협의회"
+        },
+        {
+          "code": "5S210",
+          "name": "명예교수실"
+        },
+        {
+          "code": "5S215",
+          "name": "학과(전공)사무실"
+        },
+        {
+          "code": "5S242",
+          "name": "연극영화전공 사무실"
+        },
+        {
+          "code": "5S262",
+          "name": "학과(전공)사무실"
+        },
+        {
+          "code": "5S263",
+          "name": "한국어문학과사무실"
+        },
+        {
+          "code": "5S265",
+          "name": "학과(전공)사무실"
+        },
+        {
+          "code": "5S269",
+          "name": "중국학과 사무실"
+        },
+        {
+          "code": "5S308",
+          "name": "부학장실(구 집현제)"
+        },
+        {
+          "code": "5S309",
+          "name": "문과대학행정실(구 교양강사실)"
+        },
+        {
+          "code": "5S315",
+          "name": "학장실"
+        },
+        {
+          "code": "5S319",
+          "name": "교양강사실(집현재)"
+        },
+        {
+          "code": "5S414",
+          "name": "프랑스문화 전공사무실"
+        },
+        {
+          "code": "5S432B",
+          "name": "문화예술교육원"
+        },
+        {
+          "code": "5S434B",
+          "name": "예술체육학부행정실"
+        },
+        {
+          "code": "5S437",
+          "name": "KoALICE 사무국(16.03.02~19.04.31까지)"
+        },
+        {
+          "code": "5S438",
+          "name": "KoALICE 사무국(16.03.02~19.04.31까지)"
+        },
+        {
+          "code": "5S440",
+          "name": "영재교육원 자료실(강의전담교원[임선간] 교수실로 대여)"
+        },
+        {
+          "code": "5S441",
+          "name": "영재교육원 행정실"
+        },
+        {
+          "code": "5S538B",
+          "name": "시사영어사 토익 운영실(875-2015)"
+        }
+      ]
+    },
+    {
+      "seq": "34",
+      "name": "5호관(5북)",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201703300149308400.jpg",
+      "photoFile": "data-raw/photos/official/seq-34.jpg",
+      "rooms": [
+        {
+          "code": "5N135",
+          "name": "신소재공학부 사무실"
+        },
+        {
+          "code": "5N144",
+          "name": "뿌리기술전공사무실"
+        },
+        {
+          "code": "5N211",
+          "name": "학과사무실"
+        },
+        {
+          "code": "5N236",
+          "name": "학과사무실"
+        },
+        {
+          "code": "5N303",
+          "name": "자연과학대학 학장실"
+        },
+        {
+          "code": "5N442A",
+          "name": "통계학전공 사무실"
+        },
+        {
+          "code": "5N442B",
+          "name": "통계학전공사무실"
+        },
+        {
+          "code": "5N446",
+          "name": "해양플랜트 특성화 대학 행정실"
+        },
+        {
+          "code": "5N517",
+          "name": "학과사무실"
+        },
+        {
+          "code": "5N529",
+          "name": "BK+21 사무실(분자촉매 설계 및 응용 연구사업단 13년~20년까지)"
+        }
+      ]
+    },
+    {
+      "seq": "6",
+      "name": "6호관",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201505070705499860.jpg",
+      "photoFile": "data-raw/photos/official/seq-6.jpg",
+      "rooms": [
+        {
+          "code": "6-106",
+          "name": "해양바이오연구센터행정실"
+        },
+        {
+          "code": "6-139",
+          "name": "소비자생활 협동조합"
+        },
+        {
+          "code": "6-140A",
+          "name": "국책연구센터통합사무실"
+        },
+        {
+          "code": "6-140B",
+          "name": "국책연구센터통합사무실"
+        },
+        {
+          "code": "6-141B",
+          "name": "검수관실"
+        },
+        {
+          "code": "6-143B",
+          "name": "연구지원팀검수관실/서브원MRO센터"
+        },
+        {
+          "code": "6-143C",
+          "name": "환경미화 용역사무실"
+        },
+        {
+          "code": "6-222",
+          "name": "경영대학 행정실"
+        },
+        {
+          "code": "6-224",
+          "name": "경영대학 학장실"
+        },
+        {
+          "code": "6-225",
+          "name": "경영대학 행정실"
+        },
+        {
+          "code": "6-322A",
+          "name": "국제학부 행정실"
+        },
+        {
+          "code": "6-324",
+          "name": "경영대학원장실"
+        },
+        {
+          "code": "6-422B",
+          "name": "국제학부장실"
+        }
+      ]
+    },
+    {
+      "seq": "7",
+      "name": "7호관(학생회관)",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201505070707145180.jpg",
+      "photoFile": "data-raw/photos/official/seq-7.jpg",
+      "rooms": [
+        {
+          "code": "7-303A",
+          "name": "학사관리팀"
+        },
+        {
+          "code": "7-303B",
+          "name": "학사관리팀장실"
+        },
+        {
+          "code": "7-304A",
+          "name": "예비군연대장실"
+        },
+        {
+          "code": "7-304B",
+          "name": "예비군연대본부"
+        },
+        {
+          "code": "7-312",
+          "name": "학생지원처장실"
+        },
+        {
+          "code": "7-313",
+          "name": "국제교류팀"
+        },
+        {
+          "code": "7-315",
+          "name": "국제부처장실"
+        },
+        {
+          "code": "7-330",
+          "name": "학생지원부처장실"
+        },
+        {
+          "code": "7-331A",
+          "name": "현장실습지원팀"
+        },
+        {
+          "code": "7-335A",
+          "name": "인재개발팀"
+        },
+        {
+          "code": "7-335B",
+          "name": "인재개발팀 팀장실"
+        },
+        {
+          "code": "7-336A",
+          "name": "대학일자리센터"
+        },
+        {
+          "code": "7-343",
+          "name": "학생지원팀"
+        },
+        {
+          "code": "7-349",
+          "name": "현장실습지원센터,여학생커리어개발센터"
+        },
+        {
+          "code": "7-431A",
+          "name": "IUT사업단장실"
+        },
+        {
+          "code": "7-431D",
+          "name": "IUT사업단"
+        },
+        {
+          "code": "7-435A",
+          "name": "언론행정팀"
+        }
+      ]
+    },
+    {
+      "seq": "9",
+      "name": "9호관",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201505070708421640.jpg",
+      "photoFile": "data-raw/photos/official/seq-9.jpg",
+      "rooms": [
+        {
+          "code": "9-113",
+          "name": "물류전문대학원 원장실"
+        },
+        {
+          "code": "9-114",
+          "name": "물류전문대학원 행정실"
+        },
+        {
+          "code": "9-201A",
+          "name": "정책대학원장실"
+        },
+        {
+          "code": "9-408",
+          "name": "사회과학대학 학장실"
+        },
+        {
+          "code": "9-409",
+          "name": "사회과학대학부행정실, 학과사무실,정책대학원행정실"
+        }
+      ]
+    },
+    {
+      "seq": "10",
+      "name": "하이테크센터",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201505070709256740.jpg",
+      "photoFile": "data-raw/photos/official/seq-10.jpg",
+      "rooms": [
+        {
+          "code": "하-101",
+          "name": "IT-Cafe"
+        },
+        {
+          "code": "하-105",
+          "name": "해동학술다목적실"
+        },
+        {
+          "code": "하-416",
+          "name": "정보통신공학 사무실"
+        },
+        {
+          "code": "하-603",
+          "name": "전기공학과 사무실"
+        },
+        {
+          "code": "하-801",
+          "name": "전자공학과사무실"
+        },
+        {
+          "code": "하-1012",
+          "name": "컴퓨터공학과 사무실 및 기자재실겸용"
+        },
+        {
+          "code": "하-1509",
+          "name": "한국과학기술총연합회 사무실"
+        }
+      ]
+    },
+    {
+      "seq": "11",
+      "name": "하와이교포기념관",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/temp_1741154187264100.jpg",
+      "photoFile": "data-raw/photos/official/seq-11.jpg",
+      "rooms": []
+    },
+    {
+      "seq": "12",
+      "name": "평생교육관/미래융합대학",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201505070710393060.jpg",
+      "photoFile": "data-raw/photos/official/seq-12.jpg",
+      "rooms": [
+        {
+          "code": "M-105",
+          "name": "사회교육팀"
+        },
+        {
+          "code": "M-106",
+          "name": "미래융합대학행정실"
+        }
+      ]
+    },
+    {
+      "seq": "13",
+      "name": "제1생활관(웅비재)",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201505070711158870.jpg",
+      "photoFile": "data-raw/photos/official/seq-13.jpg",
+      "rooms": [
+        {
+          "code": "생1-141",
+          "name": "제1생활관행정실"
+        },
+        {
+          "code": "생1-142",
+          "name": "생활관장실"
+        }
+      ]
+    },
+    {
+      "seq": "14",
+      "name": "제2, 3생활관(비룡재)",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201505070711552990.jpg",
+      "photoFile": "data-raw/photos/official/seq-14.jpg",
+      "rooms": [
+        {
+          "code": "생2-0101",
+          "name": "관장실"
+        },
+        {
+          "code": "생2-0102",
+          "name": "부관장실"
+        },
+        {
+          "code": "생2-0103",
+          "name": "생활관행정팀"
+        },
+        {
+          "code": "생2-0115",
+          "name": "자치위원회실"
+        }
+      ]
+    },
+    {
+      "seq": "16",
+      "name": "김현태 인하드림센터",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201505070713168940.jpg",
+      "photoFile": "data-raw/photos/official/seq-16.jpg",
+      "rooms": [
+        {
+          "code": "창업-001",
+          "name": "창업보육센터-㈜굳브로"
+        },
+        {
+          "code": "창업-012",
+          "name": "프로젝트룸"
+        },
+        {
+          "code": "창업-101",
+          "name": "창업보육센터-㈜앤에이치씨"
+        },
+        {
+          "code": "창업-102",
+          "name": "창업보육센터-YM나을텍"
+        },
+        {
+          "code": "창업-103",
+          "name": "창업보육센터-㈜더볼터"
+        },
+        {
+          "code": "창업-113",
+          "name": "창업보육센터-대광테크"
+        },
+        {
+          "code": "창업-114",
+          "name": "창업보육센터-㈜굳브로"
+        },
+        {
+          "code": "창업-201",
+          "name": "창업보육센터-㈜알투비"
+        },
+        {
+          "code": "창업-203",
+          "name": "창업보육센터-㈜아이비즈시스템즈"
+        },
+        {
+          "code": "창업-204",
+          "name": "창업보육센터-㈜포토메카닉"
+        },
+        {
+          "code": "창업-206",
+          "name": "창업보육센터-㈜마리모이엔지"
+        },
+        {
+          "code": "창업-207",
+          "name": "창업보육센터-맵사이언스"
+        },
+        {
+          "code": "창업-208",
+          "name": "창업보육센터-㈜포토메카닉"
+        },
+        {
+          "code": "창업-209",
+          "name": "창업보육센터-㈜비젼인"
+        },
+        {
+          "code": "창업-212",
+          "name": "창업보육센터-㈜인하아이티허브"
+        },
+        {
+          "code": "창업-214",
+          "name": "창업보육센터-㈜포에스텍"
+        },
+        {
+          "code": "창업-215",
+          "name": "창업보육센터-㈜앤에이치씨"
+        },
+        {
+          "code": "창업-301",
+          "name": "창업보육센터-㈜포에스텍"
+        },
+        {
+          "code": "창업-303B",
+          "name": "창업보육센터-GSI코리아"
+        },
+        {
+          "code": "창업-305",
+          "name": "창업보육센터-㈜린푸드"
+        },
+        {
+          "code": "창업-307",
+          "name": "창업보육센터-YM-나을텍"
+        },
+        {
+          "code": "창업-309",
+          "name": "창업보육센터-㈜앤에이치씨"
+        },
+        {
+          "code": "창업-310",
+          "name": "창업보육센터-㈜커트라"
+        },
+        {
+          "code": "창업-312",
+          "name": "창업보육센터-㈜증강지능"
+        },
+        {
+          "code": "창업-314A",
+          "name": "창업보육센터-㈜그린하이테크"
+        },
+        {
+          "code": "창업-314B",
+          "name": "창업보육센터-㈜비즈포커스"
+        },
+        {
+          "code": "창업-502B",
+          "name": "글로벌교육팀"
+        },
+        {
+          "code": "창업-504",
+          "name": "홍보팀"
+        },
+        {
+          "code": "창업-505",
+          "name": "대외부처장실"
+        },
+        {
+          "code": "창업-506",
+          "name": "기자실-2"
+        },
+        {
+          "code": "창업-507",
+          "name": "기자실-1"
+        },
+        {
+          "code": "창업-601",
+          "name": "창업보육센터-㈜모빅랩"
+        },
+        {
+          "code": "창업-602",
+          "name": "창업보육센터-"
+        },
+        {
+          "code": "창업-603",
+          "name": "창업보육센터-㈜스마트웨어온"
+        },
+        {
+          "code": "창업-604",
+          "name": "창업보육센터-㈜그린월"
+        },
+        {
+          "code": "창업-605",
+          "name": "창업보육센터-㈜유디"
+        },
+        {
+          "code": "창업-606",
+          "name": "창업보육센터-파쉐어"
+        },
+        {
+          "code": "창업-607",
+          "name": "창업보육센터-(주)넥스트이앤엠"
+        },
+        {
+          "code": "창업-608",
+          "name": "창업보육센터-㈜앤에이치씨"
+        },
+        {
+          "code": "창업-609",
+          "name": "창업보육센터-에스비피 썰택"
+        },
+        {
+          "code": "창업-610",
+          "name": "창업보육센터-㈜비젼인"
+        },
+        {
+          "code": "창업-611",
+          "name": "창업보육센터-GU코퍼레이션"
+        },
+        {
+          "code": "창업-612",
+          "name": "창업보육센터-㈜유메디"
+        },
+        {
+          "code": "창업-613",
+          "name": "창업보육센터-(주)비젼인"
+        },
+        {
+          "code": "창업-614",
+          "name": "창업보육센터-(주)쓰리디랩스"
+        }
+      ]
+    },
+    {
+      "seq": "15",
+      "name": "인하드림센터 2·3관",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201505070712334270.jpg",
+      "photoFile": "data-raw/photos/official/seq-15.jpg",
+      "rooms": []
+    },
+    {
+      "seq": "17",
+      "name": "서호관",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201505070713525630.jpg",
+      "photoFile": "data-raw/photos/official/seq-17.jpg",
+      "rooms": [
+        {
+          "code": "서-125",
+          "name": "디자인융합학과(구_시각정보디자인) 전공사무실"
+        },
+        {
+          "code": "서-204",
+          "name": "중등교원연수원 겸 강사실"
+        },
+        {
+          "code": "서-206",
+          "name": "사범대 행정실"
+        },
+        {
+          "code": "서-208",
+          "name": "사범대학 학장실"
+        },
+        {
+          "code": "서-219",
+          "name": "사회교육 학과사무실"
+        },
+        {
+          "code": "서-221",
+          "name": "교육대학원장실"
+        },
+        {
+          "code": "서-223",
+          "name": "국어교육 학과사무실"
+        },
+        {
+          "code": "서-301B",
+          "name": "교육대학원 행정실"
+        },
+        {
+          "code": "서-322",
+          "name": "조형예술학과사무실"
+        },
+        {
+          "code": "서-325",
+          "name": "교육학과 학과사무실"
+        },
+        {
+          "code": "서-416",
+          "name": "체육교육과 사무실"
+        },
+        {
+          "code": "서-425",
+          "name": "영어교육 학과사무실"
+        },
+        {
+          "code": "서-443",
+          "name": "수학교육과사무실"
+        }
+      ]
+    },
+    {
+      "seq": "18",
+      "name": "나빌레관",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201505070714354930.jpg",
+      "photoFile": "data-raw/photos/official/seq-18.jpg",
+      "rooms": [
+        {
+          "code": "나-101",
+          "name": "인하라이더(자전거)"
+        },
+        {
+          "code": "나-102",
+          "name": "노래사랑(가요)"
+        },
+        {
+          "code": "나-103",
+          "name": "새날"
+        },
+        {
+          "code": "나-104",
+          "name": "공과대 공문당"
+        },
+        {
+          "code": "나-105",
+          "name": "탈의실(여)"
+        },
+        {
+          "code": "나-106",
+          "name": "공대문화마당"
+        },
+        {
+          "code": "나-107",
+          "name": "이과풍물 한울"
+        },
+        {
+          "code": "나-108",
+          "name": "바크로바틱소울즈"
+        },
+        {
+          "code": "나-109",
+          "name": "아리랑"
+        },
+        {
+          "code": "나-110",
+          "name": "탈의실"
+        },
+        {
+          "code": "나-111",
+          "name": "수영부"
+        },
+        {
+          "code": "나-113",
+          "name": "풍물사랑"
+        },
+        {
+          "code": "나-114",
+          "name": "한소래"
+        },
+        {
+          "code": "나-115",
+          "name": "소리패"
+        },
+        {
+          "code": "나-116",
+          "name": "ASSECS"
+        },
+        {
+          "code": "나-201",
+          "name": "고전기타회(클래식기타)"
+        },
+        {
+          "code": "나-202",
+          "name": "스키부"
+        },
+        {
+          "code": "나-203",
+          "name": "예수전도단"
+        },
+        {
+          "code": "나-205",
+          "name": "꼬망스"
+        },
+        {
+          "code": "나-206",
+          "name": "FLAGON"
+        },
+        {
+          "code": "나-207",
+          "name": "인컴"
+        },
+        {
+          "code": "나-208",
+          "name": "실습실"
+        },
+        {
+          "code": "나-209",
+          "name": "인하극회"
+        },
+        {
+          "code": "나-210",
+          "name": "활공회(이카루스)"
+        },
+        {
+          "code": "나-211",
+          "name": "LOVE ALL(탁구)"
+        },
+        {
+          "code": "나-212",
+          "name": "나래"
+        },
+        {
+          "code": "나-213",
+          "name": "아이디어뱅크"
+        },
+        {
+          "code": "나-301",
+          "name": "인다배소리(팬플룻)"
+        },
+        {
+          "code": "나-302",
+          "name": "I.M.M"
+        },
+        {
+          "code": "나-303",
+          "name": "비룡야구부"
+        },
+        {
+          "code": "나-304",
+          "name": "IWAFT(미식축구)"
+        },
+        {
+          "code": "나-305",
+          "name": "팝뮤직(가요)"
+        },
+        {
+          "code": "나-306",
+          "name": "다목적실"
+        },
+        {
+          "code": "나-307",
+          "name": "대우회"
+        },
+        {
+          "code": "나-308",
+          "name": "로케트연구회"
+        },
+        {
+          "code": "나-309",
+          "name": "등대"
+        },
+        {
+          "code": "나-310",
+          "name": "터갈이"
+        },
+        {
+          "code": "나-311",
+          "name": "새벽사람"
+        },
+        {
+          "code": "나-312",
+          "name": "인액터스"
+        },
+        {
+          "code": "나-313",
+          "name": "인하인의피아노사랑(피아노)"
+        }
+      ]
+    },
+    {
+      "seq": "19",
+      "name": "정석학술정보관",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201505070715158430.jpg",
+      "photoFile": "data-raw/photos/official/seq-19.jpg",
+      "rooms": [
+        {
+          "code": "학술101",
+          "name": "전시공간"
+        },
+        {
+          "code": "학술105",
+          "name": "관장실"
+        },
+        {
+          "code": "학술106",
+          "name": "부관장실"
+        },
+        {
+          "code": "학술108",
+          "name": "학술정보기획팀(구_정보운영지원팀)"
+        },
+        {
+          "code": "학술518",
+          "name": "인권상담실"
+        },
+        {
+          "code": "학술521A",
+          "name": "최영은학생상담센터"
+        },
+        {
+          "code": "학술530",
+          "name": "멀티미디어센터"
+        },
+        {
+          "code": "학술604",
+          "name": "정석물류통상연구원 행정실"
+        },
+        {
+          "code": "학술605",
+          "name": "정석물류통상연구원 원장실"
+        },
+        {
+          "code": "학술628",
+          "name": "사무실2"
+        }
+      ]
+    },
+    {
+      "seq": "20",
+      "name": "대운동장",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201505070715403610.jpg",
+      "photoFile": "data-raw/photos/official/seq-20.jpg",
+      "rooms": []
+    },
+    {
+      "seq": "21",
+      "name": "농구장",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201505070716106920.jpg",
+      "photoFile": "data-raw/photos/official/seq-21.jpg",
+      "rooms": []
+    },
+    {
+      "seq": "22",
+      "name": "비룡주차장",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201607191023443880.jpg",
+      "photoFile": "data-raw/photos/official/seq-22.jpg",
+      "rooms": []
+    },
+    {
+      "seq": "23",
+      "name": "학군단",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201505070717054430.jpg",
+      "photoFile": "data-raw/photos/official/seq-23.jpg",
+      "rooms": [
+        {
+          "code": "B-201(학)",
+          "name": "단장실"
+        },
+        {
+          "code": "B-203(학)",
+          "name": "교보재실"
+        },
+        {
+          "code": "B-204(학)",
+          "name": "행정실"
+        },
+        {
+          "code": "B-206(학)",
+          "name": "교수부장실"
+        },
+        {
+          "code": "B-207(학)",
+          "name": "선임교관실"
+        },
+        {
+          "code": "B-208(학)",
+          "name": "4학년 훈육관실"
+        },
+        {
+          "code": "B-209(학)",
+          "name": "3학년 훈육관실"
+        }
+      ]
+    },
+    {
+      "seq": "24",
+      "name": "로스쿨관",
+      "photo": "https://www.inha.ac.kr/sites/kr/atchmnfl_mngr/campusMap/egovtemp_201505070717410910.jpg",
+      "photoFile": "data-raw/photos/official/seq-24.jpg",
+      "rooms": [
+        {
+          "code": "법전101",
+          "name": "법학전문대학원장실"
+        },
+        {
+          "code": "법전111",
+          "name": "법학전문대학원행정실"
+        },
+        {
+          "code": "법전113",
+          "name": "법학전문대학원행정실"
+        },
+        {
+          "code": "법전118",
+          "name": "법학연구소 행정실"
+        },
+        {
+          "code": "법전119",
+          "name": "법학연구소"
+        },
+        {
+          "code": "법전120",
+          "name": "법학연구소 소장실"
+        },
+        {
+          "code": "법전129",
+          "name": "행정실/학부사무실"
+        },
+        {
+          "code": "법전402",
+          "name": "법학전문도서관 운영실"
+        }
+      ]
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   position: fixed;
   inset: 0;
   display: grid;
-  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  grid-template-columns: var(--rail-width) var(--sidebar-width) minmax(0, 1fr);
   grid-template-rows: auto auto minmax(0, 1fr);
   overflow: hidden;
 }
@@ -13,7 +13,7 @@
 .app-header,
 .search-area,
 .sheet {
-  grid-column: 1;
+  grid-column: 2;
   background: var(--color-surface);
   border-right: 1px solid var(--color-border);
   position: relative;
@@ -52,7 +52,8 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: var(--space-2) var(--space-5) var(--space-8);
+  --panel-pad: var(--space-5);
+  padding: var(--space-2) var(--panel-pad) var(--space-8);
   scrollbar-gutter: stable;
 }
 
@@ -63,7 +64,7 @@
 /* ---------- Map area ---------- */
 
 .map-area {
-  grid-column: 2;
+  grid-column: 3;
   grid-row: 1 / -1;
   position: relative;
   min-width: 0;
@@ -75,6 +76,17 @@
   --map-inset-side: var(--space-4);
 }
 
+/* ---------- Navigation: rail (desktop) ---------- */
+
+.nav {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  z-index: var(--z-top);
+  background: var(--plate-bg);
+  color: #ffffff;
+  padding: var(--space-3) var(--space-2);
+}
+
 /* ---------- Mobile ---------- */
 
 @media (max-width: 899.98px) {
@@ -82,13 +94,26 @@
     display: block;
     --sheet-top: 124px; /* fully open, the sheet stops below the floating search bar */
     --sheet-peek: 156px; /* visible height of the sheet in its lowest position */
+    --nav-height: calc(60px + env(safe-area-inset-bottom));
+  }
+
+  .nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--nav-height);
+    padding: 0 var(--space-2) env(safe-area-inset-bottom);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    border-top: 1px solid var(--color-border);
   }
 
   .map-area {
     position: fixed;
     inset: 0;
     --map-inset-top: 128px;
-    --map-inset-bottom: calc(var(--sheet-peek) + var(--space-3));
+    --map-inset-bottom: calc(var(--sheet-peek) + var(--nav-height) + var(--space-3));
     --map-inset-side: var(--space-3);
   }
 
@@ -123,12 +148,12 @@
     position: fixed;
     left: 0;
     right: 0;
-    bottom: 0;
-    height: calc(100dvh - var(--sheet-top));
+    bottom: var(--nav-height);
+    height: calc(100dvh - var(--sheet-top) - var(--nav-height));
     border: 0;
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-    box-shadow: var(--shadow-lg);
-    transform: translateY(calc(100dvh - var(--sheet-top) - var(--sheet-peek)));
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+    box-shadow: var(--shadow-sheet);
+    transform: translateY(calc(100dvh - var(--sheet-top) - var(--nav-height) - var(--sheet-peek)));
     transition: transform var(--duration-slow) var(--ease-out);
     will-change: transform;
   }
@@ -161,7 +186,8 @@
   }
 
   .sheet-content {
-    padding: 0 var(--space-4) calc(var(--space-8) + env(safe-area-inset-bottom));
+    --panel-pad: var(--space-4);
+    padding: 0 var(--panel-pad) calc(var(--space-8) + env(safe-area-inset-bottom));
     touch-action: pan-y;
   }
 }

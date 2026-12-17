@@ -1,3 +1,4 @@
+import { seoulClock } from './semester.js';
 
 const STORAGE_KEY = 'icn.myClasses';
 
@@ -26,14 +27,14 @@ export function validateClass(item) {
 }
 
 /**
- * The class that is on now, or the next one this week.
+ * The class that is on now, or the next one this week (in Seoul time).
  * @param {object[]} classes
  * @param {Date} now
  * @returns {{item: object, ongoing: boolean, daysAhead: number, minutesUntil: number}|null}
  */
 export function nextClass(classes, now = new Date()) {
-  const today = now.getDay();
-  const minute = now.getHours() * 60 + now.getMinutes();
+  // Classes are on campus time, whatever the device's time zone.
+  const { day: today, minute } = seoulClock(now);
   let best = null;
   for (const item of classes) {
     const start = toMinutes(item.start);

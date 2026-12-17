@@ -36,8 +36,10 @@
   <body>
     <div id="app" class="app">
       <a class="skip-link" href="#sheet-content" data-i18n="a11y.skipToPanel"
-        >Skip to route planner</a
+        >Skip to panel</a
       >
+
+      <nav class="nav" id="nav"></nav>
 
       <header class="app-header" id="app-header">
         <div class="brand">
@@ -45,7 +47,7 @@
             <rect width="64" height="64" rx="14" fill="#0b2a5b" />
             <path
               d="M32 7c-10.8 0-19.5 8.5-19.5 19.1C12.5 40.2 32 57 32 57s19.5-16.8 19.5-30.9C51.5 15.5 42.8 7 32 7z"
-              fill="#3d8bff"
+              fill="#2b9fd9"
             />
             <path d="M20.5 19.8c4-1.3 7.9-.9 11 1.3v14.3c-3.1-2.1-7-2.5-11-1.3z" fill="#fff" />
             <path d="M43.5 19.8c-4-1.3-7.9-.9-11 1.3v14.3c3.1-2.1 7-2.5 11-1.3z" fill="#fff" />
@@ -71,14 +73,19 @@
           <span class="sheet-grabber" aria-hidden="true"></span>
         </button>
         <div class="sheet-content" id="sheet-content" tabindex="-1">
-          <div class="view" id="route-view">
+          <div class="view" id="route-view" role="tabpanel" aria-labelledby="tab-explore">
+            <div id="today"></div>
             <div id="route-panel"></div>
             <div id="route-result"></div>
-            <div id="my-classes"></div>
             <div id="building-list"></div>
           </div>
+          <div class="view" id="classes-view" role="tabpanel" aria-labelledby="tab-classes" hidden>
+            <div id="timetable"></div>
+            <div id="my-classes"></div>
+          </div>
+          <div class="view" id="rooms-view" role="tabpanel" aria-labelledby="tab-rooms" hidden></div>
           <div class="view" id="building-view" hidden></div>
-          <div class="view" id="info-view" hidden></div>
+          <div class="view" id="info-view" role="tabpanel" aria-labelledby="tab-info" hidden></div>
         </div>
       </section>
 

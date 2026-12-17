@@ -5,22 +5,27 @@ import { el } from '../utils/dom.js';
 import { resolveAssetUrl } from '../map/renderMap.js';
 import { createIcon } from './icons.js';
 import { reportUrl } from '../config.js';
+import { describeHours } from '../utils/hours.js';
+import { semesterPhase, seoulClock } from '../utils/semester.js';
+import { buildingLoad } from '../utils/schedule.js';
+import { now } from '../utils/clock.js';
+import { coursesInBuilding, formatMeeting } from '../utils/courses.js';
+import { closeBuildingState } from '../utils/views.js';
+import { plate } from './plate.js';
 
 /**
  * @param {Object} options
  * @param {HTMLElement} options.container   The building view element.
- * @param {HTMLElement} options.routeView   The route view, hidden while a building is open.
  * @param {object} options.campus
- * @param {object[]} options.courses
  * @param {{ startHere: (id: string) => void, goHere: (id: string) => void, zoomTo: (id: string) => void }} options.actions
  */
-export function createBuildingPanel({ container, routeView, campus, courses, actions }) {
+export function createBuildingPanel({ container, campus, actions }) {
   const buildings = new Map(campus.buildings.map((b) => [b.id, b]));
   let renderedId = null;
 
   function close() {
     const hadFocus = container.contains(document.activeElement);
-    setState({ selectedBuilding: null, highlight: null });
+    setState(closeBuildingState(getState()));
     // Don't leave keyboard focus on a removed element.
     if (hadFocus) document.getElementById('sheet-content')?.focus({ preventScroll: true });
   }
@@ -33,8 +38,6 @@ export function createBuildingPanel({ container, routeView, campus, courses, act
   function render(focusHeading) {
     const { selectedBuilding } = getState();
     const building = buildings.get(selectedBuilding);
-    container.hidden = !building;
-    routeView.hidden = Boolean(building) || getState().infoOpen;
     renderedId = building?.id ?? null;
     if (!building) {
       container.replaceChildren();
@@ -45,7 +48,6 @@ export function createBuildingPanel({ container, routeView, campus, courses, act
     const otherLang = lang === 'en' ? 'ko' : 'en';
     const category = building.category ?? 'other';
     const otherName = building.name?.[otherLang];
-    const buildingCourses = courses.filter((c) => c.building === building.id);
 
     const heading = el('h2', {
       class: 'building-name',
@@ -54,36 +56,37 @@ export function createBuildingPanel({ container, routeView, campus, courses, act
       text: localize(building.name),
     });
 
+    // The building's number plate (like the sign on the building) overlaps
+    // the photo's lower edge; the name and category sit beside it.
+    const numberPlate = plate(building, { size: 'lg' });
+    if (numberPlate) {
+      numberPlate.removeAttribute('aria-hidden');
+      numberPlate.setAttribute('role', 'img');
+      numberPlate.setAttribute('aria-label', t('building.number', { number: building.number }));
+    }
     const header = el(
       'header',
-      { class: 'building-header' },
+      { class: `building-header${numberPlate ? ' has-plate' : ''}` },
+      numberPlate,
       el(
         'div',
-        { class: 'building-badges' },
-        building.number
-          ? el('span', {
-              class: 'number-badge',
-              'data-category': category,
-              title: t('building.number', { number: building.number }),
-              text: building.number,
-            })
+        { class: 'building-title' },
+        heading,
+        otherName && otherName !== localize(building.name)
+          ? el('p', { class: 'building-alt-name', lang: otherLang, text: otherName })
           : null,
         el(
-          'span',
-          { class: 'category-badge', 'data-category': category },
+          'p',
+          { class: 'building-category', 'data-category': category },
           t(`category.${category}`),
+          building.categoryStatus && building.categoryStatus !== 'verified'
+            ? statusTag(building.categoryStatus)
+            : null,
         ),
-        building.categoryStatus && building.categoryStatus !== 'verified'
-          ? statusTag(building.categoryStatus)
-          : null,
       ),
-      heading,
-      otherName && otherName !== localize(building.name)
-        ? el('p', { class: 'building-alt-name', lang: otherLang, text: otherName })
-        : null,
     );
 
-    const photo = photoBlock(building, category);
+    const photo = photoGallery(building, category);
 
     const buttons = el(
       'div',
@@ -216,9 +219,7 @@ export function createBuildingPanel({ container, routeView, campus, courses, act
                         class: 'item-meta',
                         text: [localize(item.room), item.phone].filter(Boolean).join(' · '),
                       }),
-                      item.hours
-                        ? el('span', { class: 'item-meta', text: localize(item.hours) })
-                        : null,
+                      hoursLine(item.hours),
                     ),
                   ),
                 ),
@@ -250,31 +251,8 @@ export function createBuildingPanel({ container, routeView, campus, courses, act
       );
     }
 
-    if (buildingCourses.length) {
-      sections.push(
-        section(
-          t('building.courses'),
-          el(
-            'ul',
-            { class: 'course-list' },
-            buildingCourses.map((course) =>
-              el(
-                'li',
-                {
-                  class: `course${isHighlighted('course', course.code) || isHighlighted('room', course.room) ? ' is-highlighted' : ''}`,
-                },
-                el('span', { class: 'course-code', text: course.code }),
-                el('span', { class: 'course-name', text: localize(course.name) }),
-                el('span', {
-                  class: 'course-room',
-                  text: t('building.courseRoom', { room: course.room }),
-                }),
-              ),
-            ),
-          ),
-        ),
-      );
-    }
+    const classesSection = coursesSection(building);
+    if (classesSection) sections.push(classesSection);
 
     if (building.sources?.length) sections.push(sourcesSection(building));
     sections.push(footer(building));
@@ -291,10 +269,12 @@ export function createBuildingPanel({ container, routeView, campus, courses, act
         ),
         photo,
         header,
-        roomCard,
-        buttons,
         facts.childElementCount ? facts : null,
+        occupancyLine(building),
+        roomCard,
         ...sections,
+        // Start/Go stay in reach while scrolling the details.
+        buttons,
       ),
     );
 
@@ -306,6 +286,63 @@ export function createBuildingPanel({ container, routeView, campus, courses, act
         .querySelector('.is-highlighted')
         ?.scrollIntoView({ block: 'center', behavior: 'smooth' });
     });
+  }
+
+  /**
+   * Classes from the semester catalog: how many are held here, and the course
+   * the panel was opened for (from search), with its meetings.
+   */
+  function coursesSection(building) {
+    const { courses, courseSemester, semesters, highlight } = getState();
+    const here = coursesInBuilding(courses, building.id);
+    if (!here.length || !courseSemester) return null;
+    const semester = semesters.find((s) => s.id === courseSemester.id);
+    const count = el('p', {
+      class: 'muted',
+      text: [
+        t('building.classesCount', {
+          n: here.length,
+          semester: semester ? localize(semester.name) : courseSemester.id,
+        }),
+        courseSemester.current ? null : t('building.notCurrentSemester'),
+      ]
+        .filter(Boolean)
+        .join(' '),
+    });
+    const course =
+      highlight?.type === 'course' ? here.find((c) => c.id === highlight.value) : null;
+    const card = course
+      ? el(
+          'ul',
+          { class: 'course-list' },
+          el(
+            'li',
+            { class: 'course is-highlighted' },
+            el('span', { class: 'course-code', text: course.id }),
+            el('span', { class: 'course-name', text: localize(course.name) }),
+            course.professor
+              ? el('span', { class: 'course-room', text: course.professor })
+              : null,
+            ...course.meetings.map((m) =>
+              el('span', { class: 'course-room', text: formatMeeting(m, t) }),
+            ),
+          ),
+        )
+      : null;
+    return section(t('building.classes'), card, count);
+  }
+
+  /** "12 classes in session now · quieter after 15:00", during the semester only. */
+  function occupancyLine(building) {
+    const { courses, courseSemester, semesters } = getState();
+    if (!courseSemester?.current || !courses.length) return null;
+    const date = now();
+    if (!['classes', 'exams'].includes(semesterPhase(semesters, date).phase)) return null;
+    const load = buildingLoad(courses, building.id, seoulClock(date));
+    if (!load.now) return null;
+    const parts = [t('occupancy.now', { n: load.now })];
+    if (load.quieterAt) parts.push(t('occupancy.quieter', { time: load.quieterAt }));
+    return el('p', { class: 'occupancy', text: parts.join(' · ') });
   }
 
   /** A room found by its code ("2남 212호"): wing, floor and how to find it. */
@@ -505,7 +542,10 @@ export function createBuildingPanel({ container, routeView, campus, courses, act
   subscribe((state, changed) => {
     if (changed.includes('selectedBuilding')) {
       render(Boolean(state.selectedBuilding) && state.selectedBuilding !== renderedId);
-    } else if (renderedId && (changed.includes('lang') || changed.includes('highlight'))) {
+    } else if (
+      renderedId &&
+      (changed.includes('lang') || changed.includes('highlight') || changed.includes('courses'))
+    ) {
       render(false);
     }
   });
@@ -606,8 +646,7 @@ function statusTag(status) {
  * The building photo with its credit line, or, when there is no photo yet, a
  * fallback card in the category color with the building number and name.
  */
-function photoBlock(building, category) {
-  const photo = building.photo;
+function photoBlock(building, category, photo = building.photo) {
   const src = typeof photo === 'string' ? photo : photo?.src;
   if (!src) {
     return el(
@@ -632,7 +671,7 @@ function photoBlock(building, category) {
       ),
     );
   }
-  const small = photo?.width && photo.width < 600;
+  const small = photo?.width && photo.width < 300;
   const credit = photo?.author
     ? el(
         'figcaption',
@@ -693,4 +732,55 @@ function hoursText(building) {
   const hours = building.openingHours;
   if (!hours) return '';
   return 'status' in hours ? localize(hours.text) : localize(hours);
+}
+
+/** Office hours for today's semester phase, or null when there are none. */
+function hoursLine(hours) {
+  const text = describeHours(hours, semesterPhase(getState().semesters, now()).phase, t, localize);
+  return text ? el('span', { class: 'item-meta', text }) : null;
+}
+
+/**
+ * One photo, or a swipeable gallery when the building has several: a
+ * scroll-snap strip with a "1 / 3" counter, previous/next buttons and ←/→ keys.
+ */
+function photoGallery(building, category) {
+  const photos = (building.photos ?? [building.photo]).filter((p) => p && (p.src || typeof p === 'string'));
+  if (photos.length <= 1) return photoBlock(building, category, photos[0] ?? building.photo);
+  const counter = el('span', { class: 'gallery-count', 'aria-live': 'polite' });
+  const track = el(
+    'div',
+    { class: 'gallery-track', tabindex: '0', 'aria-label': t('building.photo') },
+    photos.map((p) => photoBlock(building, category, p)),
+  );
+  const current = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+  const update = () => {
+    counter.textContent = t('building.photoCount', { n: current() + 1, total: photos.length });
+  };
+  const go = (step) => {
+    const index = Math.min(photos.length - 1, Math.max(0, current() + step));
+    track.scrollTo({ left: index * track.clientWidth, behavior: 'smooth' });
+  };
+  track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  track.addEventListener('keydown', (event) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    go(step);
+  });
+  const button = (step, label, icon) =>
+    el(
+      'button',
+      { class: `gallery-btn is-${step < 0 ? 'prev' : 'next'}`, type: 'button', 'aria-label': label, title: label, onClick: () => go(step) },
+      createIcon(icon, { size: 18 }),
+    );
+  update();
+  return el(
+    'div',
+    { class: 'building-gallery', role: 'group', 'aria-roledescription': 'carousel' },
+    track,
+    button(-1, t('building.prevPhoto'), 'back'),
+    button(1, t('building.nextPhoto'), 'chevron-right'),
+    counter,
+  );
 }

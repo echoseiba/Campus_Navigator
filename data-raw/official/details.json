@@ -834,8 +834,14 @@
       "floorText": "2F",
       "phone": "032-860-8311~2",
       "hours": {
-        "en": "Semester: Mon–Fri 09:00–18:00; vacation: Mon–Fri 09:00–17:00. University doctor: Mon & Thu 13:00–17:00 (semester).",
-        "ko": "학기 중 월–금 09:00–18:00, 방학 중 월–금 09:00–17:00. 교의 진료: 학기 중 월·목 13:00–17:00."
+        "semester": {
+          "en": "Mon–Fri 09:00–18:00. University doctor: Mon & Thu 13:00–17:00.",
+          "ko": "월–금 09:00–18:00. 교의 진료: 월·목 13:00–17:00."
+        },
+        "vacation": {
+          "en": "Mon–Fri 09:00–17:00",
+          "ko": "월–금 09:00–17:00"
+        }
       },
       "type": "facility",
       "kind": "health",
@@ -888,8 +894,11 @@
       "en": "Female students' lounge",
       "location": "5남 130호",
       "hours": {
-        "ko": "09:00–18:00 (방학 중·공휴일 미운영)",
-        "en": "09:00–18:00 (closed during vacations and on holidays)"
+        "semester": {
+          "en": "09:00–18:00 (closed on holidays)",
+          "ko": "09:00–18:00 (공휴일 미운영)"
+        },
+        "vacation": null
       },
       "type": "lounge",
       "source": "https://www.inha.ac.kr/kr/1076/subview.do",
@@ -900,8 +909,11 @@
       "en": "Female students' lounge",
       "location": "6호관 118호",
       "hours": {
-        "ko": "09:00–18:00 (방학 중·공휴일 미운영)",
-        "en": "09:00–18:00 (closed during vacations and on holidays)"
+        "semester": {
+          "en": "09:00–18:00 (closed on holidays)",
+          "ko": "09:00–18:00 (공휴일 미운영)"
+        },
+        "vacation": null
       },
       "type": "lounge",
       "source": "https://www.inha.ac.kr/kr/1076/subview.do",

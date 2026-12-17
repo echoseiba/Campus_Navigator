@@ -9,7 +9,7 @@ import './styles/map.css';
 import { getState, setState, subscribe } from './state.js';
 import { logProblems, validateCampus } from './routing/graph.js';
 import { createRouter } from './routing/router.js';
-import { formatDistance } from './routing/directions.js';
+import { formatDistance, walkingMinutes } from './routing/directions.js';
 import {
   applyStaticTranslations,
   detectLanguage,
@@ -28,6 +28,10 @@ import { createBuildingList } from './ui/buildingList.js';
 import { createSearchBar } from './ui/searchBar.js';
 import { createSettings } from './ui/settings.js';
 import { createBottomSheet } from './ui/bottomSheet.js';
+import { createNavigation } from './ui/navigation.js';
+import { createTodayCard } from './ui/todayCard.js';
+import { createTimetable } from './ui/timetable.js';
+import { createRoomFinder } from './ui/roomFinder.js';
 import { createIcon } from './ui/icons.js';
 import { showToast } from './ui/toast.js';
 import { el, readStorage, writeStorage } from './utils/dom.js';
@@ -39,7 +43,15 @@ import {
   OFF_CAMPUS_METERS,
   toMapPoint,
 } from './utils/location.js';
-import { buildRouteUrl, copyToClipboard, readRouteParams, writeRouteParams } from './utils/url.js';
+import {
+  buildRouteUrl,
+  copyToClipboard,
+  readNowParam,
+  readRouteParams,
+  writeRouteParams,
+} from './utils/url.js';
+import { now, setClockOverride } from './utils/clock.js';
+import { pickCourseSemester } from './utils/courses.js';
 import { DRAFT_KEY } from './editor/draft.js';
 
 const RECENT_KEY = 'icn.recentRoutes';
@@ -47,15 +59,18 @@ const ACCESSIBLE_KEY = 'icn.accessible';
 const RECENT_LIMIT = 5;
 const mobileQuery = window.matchMedia('(max-width: 899.98px)');
 
+/** Course catalogs per semester; each is its own chunk, loaded after first paint. */
+const COURSE_FILES = import.meta.glob('./data/courses/*.json');
+
 /**
- * Loads campus.json and courses.json. Dynamic imports let us catch a missing
- * or malformed file and show the error screen.
- * @returns {Promise<{campus: object, courses: object[]}>}
+ * Loads campus.json and semesters.json. Dynamic imports let us catch a
+ * missing or malformed file and show the error screen.
+ * @returns {Promise<{campus: object, semesters: object[]}>}
  */
 async function loadData() {
-  const [campusModule, coursesModule] = await Promise.all([
+  const [campusModule, semestersModule] = await Promise.all([
     import('./data/campus.json'),
-    import('./data/courses.json'),
+    import('./data/semesters.json'),
   ]);
   let campus = campusModule.default;
   // "Preview in app" from the Map Editor: use its saved draft instead.
@@ -63,29 +78,51 @@ async function loadData() {
     const draft = readStorage(DRAFT_KEY, null);
     if (draft && typeof draft === 'object') campus = draft;
   }
-  return { campus, courses: coursesModule.default ?? [] };
+  return { campus, semesters: semestersModule.default ?? [] };
+}
+
+/**
+ * Loads the course catalog for today's semester (or the nearest one) in the
+ * background. The app works without it, so failures are only logged.
+ * @param {object[]} semesters
+ */
+async function loadCourses(semesters) {
+  const files = new Map(
+    Object.entries(COURSE_FILES).map(([path, load]) => [/([^/]+)\.json$/.exec(path)[1], load]),
+  );
+  const pick = pickCourseSemester([...files.keys()], semesters, now());
+  if (!pick) return;
+  try {
+    const data = (await files.get(pick.id)()).default;
+    if (!Array.isArray(data?.courses)) throw new Error(`courses/${pick.id}.json has no course list`);
+    setState({ courses: data.courses, courseSemester: pick });
+  } catch (error) {
+    console.warn('[app] Course catalog unavailable:', error);
+  }
 }
 
 /**
  * Validates the data and throws a readable error if it can't be used.
  * Warnings (e.g. a disconnected path) are only logged.
  * @param {object} campus
- * @param {unknown} courses
+ * @param {unknown} semesters
  */
-function checkData(campus, courses) {
+function checkData(campus, semesters) {
   const problems = validateCampus(campus);
   logProblems(problems);
   const errors = problems.filter((p) => p.level === 'error');
   if (errors.length > 0) throw new Error(errors.map((p) => p.message).join('\n'));
-  if (!Array.isArray(courses)) throw new Error('courses.json must contain an array.');
+  if (!Array.isArray(semesters)) throw new Error('semesters.json must contain an array.');
 }
 
 async function start() {
+  // Debug: ?now=2027-03-10T10:00 previews another day (semester, vacation…).
+  setClockOverride(readNowParam());
   setLanguage(detectLanguage());
   applyStaticTranslations();
 
-  const { campus, courses } = await loadData();
-  checkData(campus, courses);
+  const { campus, semesters } = await loadData();
+  checkData(campus, semesters);
 
   // The map editor is a separate developer tool, loaded only with ?edit=1.
   if (readRouteParams().edit) {
@@ -94,19 +131,15 @@ async function start() {
     return;
   }
 
-  setState({ campus, courses, lang: getLanguage() });
+  setState({ campus, semesters, lang: getLanguage() });
   const router = createRouter(campus);
   const buildingsById = new Map(campus.buildings.map((b) => [b.id, b]));
   const nameOf = (id) => localize(router.endpoints.get(id)?.name);
   setState({ accessible: readStorage(ACCESSIBLE_KEY, false) === true });
 
   let infoPanel = null;
-  createSettings(document.getElementById('settings'), {
-    onInfo: () => {
-      infoPanel?.open();
-      sheet.snapTo('full');
-    },
-  });
+  // Info is a tab now, so the header keeps only language and theme.
+  createSettings(document.getElementById('settings'));
 
   // ---------- Bottom sheet (phones) ----------
 
@@ -117,6 +150,10 @@ async function start() {
     mobileQuery,
     handleLabel: (snap) => t(snap === 'full' ? 'sheet.collapse' : 'sheet.expand'),
   });
+
+  // ---------- Navigation: Explore · Classes · Info ----------
+
+  createNavigation({ container: document.getElementById('nav'), sheet, mobileQuery });
 
   /**
    * Screen space covered by floating UI, so the camera centres routes and
@@ -130,7 +167,10 @@ async function start() {
       top: Math.max(0, searchBottom - mapTop),
       right: 0,
       // Use the sheet's resting height, not its live position, which may be mid-animation.
-      bottom: Math.min(sheet.visibleHeight(), window.innerHeight * 0.6),
+      // …plus the tab bar under it.
+      bottom:
+        Math.min(sheet.visibleHeight(), window.innerHeight * 0.6) +
+        (document.getElementById('nav')?.offsetHeight ?? 0),
       left: 0,
     };
   }
@@ -198,7 +238,8 @@ async function start() {
 
   /** Shows a router outcome: draws the route, or explains why there is none. */
   function showOutcome({ status, route, targetId }, from, to) {
-    setState({ selectedBuilding: null, highlight: null, routeTarget: targetId ?? null });
+    // Routes are shown on the Explore tab, whichever tab asked for one.
+    setState({ selectedBuilding: null, highlight: null, routeTarget: targetId ?? null, tab: 'explore' });
     if (status === 'ok') {
       setState({ route, routeStatus: 'ok', activeStep: null });
       sheet.snapTo('half');
@@ -327,13 +368,13 @@ async function start() {
     },
     /** "Start here" in the building panel. */
     startHere(id) {
-      setState({ from: id, selectedBuilding: null, highlight: null });
+      setState({ from: id, selectedBuilding: null, highlight: null, tab: 'explore' });
       if (getState().to) actions.findRoute();
       else showToast(t('toast.fromSet', { name: nameOf(id) }));
     },
     /** "Go here" in the building panel. */
     goHere(id) {
-      setState({ to: id, selectedBuilding: null, highlight: null });
+      setState({ to: id, selectedBuilding: null, highlight: null, tab: 'explore' });
       if (getState().from) actions.findRoute();
       else showToast(t('toast.toSet', { name: nameOf(id) }));
     },
@@ -354,29 +395,46 @@ async function start() {
   });
   createBuildingPanel({
     container: document.getElementById('building-view'),
-    routeView: document.getElementById('route-view'),
     campus,
-    courses,
     actions,
   });
+  /** Walk to a class: route there if a start is set, else show the room. */
+  const routeToClass = (buildingId, room) => {
+    if (getState().from) {
+      setState({ to: buildingId, tab: 'explore' });
+      actions.findRoute();
+    } else {
+      openBuilding(buildingId, { type: 'roomCode', value: JSON.stringify(room) });
+      showToast(t('classes.chooseStart'));
+    }
+  };
   createMyClasses({
     container: document.getElementById('my-classes'),
     campus,
-    routeTo: (buildingId, room) => {
-      if (getState().from) {
-        setState({ to: buildingId });
-        actions.findRoute();
-      } else {
-        openBuilding(buildingId, { type: 'roomCode', value: JSON.stringify(room) });
-        showToast(t('classes.chooseStart'));
-      }
-    },
     openRoom: (buildingId, room) =>
       openBuilding(buildingId, { type: 'roomCode', value: JSON.stringify(room) }),
   });
+  createTodayCard({ container: document.getElementById('today'), campus, routeTo: routeToClass });
+  const walkCache = new Map();
+  createTimetable({
+    container: document.getElementById('timetable'),
+    campus,
+    walkMinutes: (fromId, toId) => {
+      const key = `${fromId}>${toId}`;
+      if (!walkCache.has(key)) {
+        const { route } = router.findRoute(fromId, toId);
+        walkCache.set(key, route ? walkingMinutes(route.distance) : null);
+      }
+      return walkCache.get(key);
+    },
+    showRoute: (fromId, toId) => {
+      setState({ from: fromId, to: toId, tab: 'explore' });
+      actions.findRoute();
+    },
+  });
+  createRoomFinder({ container: document.getElementById('rooms-view'), campus, openBuilding });
   infoPanel = createInfoPanel({
     container: document.getElementById('info-view'),
-    routeView: document.getElementById('route-view'),
     campus,
     openBuilding,
   });
@@ -388,7 +446,6 @@ async function start() {
   createSearchBar({
     container: document.getElementById('search-area'),
     campus,
-    courses,
     onResult: (entry) => {
       if (entry.buildingId) {
         openBuilding(entry.buildingId, entry.highlight);
@@ -442,6 +499,8 @@ async function start() {
 
   showPreviewBanner();
   document.getElementById('map-loading').classList.add('is-hidden');
+  // The course catalog is large: fetch it once the map is on screen.
+  loadCourses(semesters);
 
   // ---------- Shared links: ?from=…&to=… ----------
 

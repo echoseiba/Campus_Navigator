@@ -19,6 +19,8 @@ import {
 } from './lib/official-details.mjs';
 import { buildAmenities } from './lib/amenities.mjs';
 import { applyEdits } from '../src/utils/campusEdits.js';
+import { buildPrefixTable } from '../src/utils/roomCode.js';
+import { matchBuilding, mergeDirectory, officesSentence } from './lib/campusmap-merge.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const SIMPLIFY_METERS = 0.5;
@@ -466,11 +468,17 @@ const photos = existsSync(photoManifestUrl)
   ? JSON.parse(await readFile(photoManifestUrl, 'utf8'))
   : {};
 for (const b of buildings) {
-  const photo = photos[b.id];
-  if (!photo) continue;
-  const { note, retrieved, ...fields } = photo;
-  b.photo = fields;
-  if (photo.sourceUrl) b.sources.push({ field: 'photo', url: photo.sourceUrl, retrieved });
+  // The manifest lists several photos per building (older ones held one).
+  const list = [photos[b.id] ?? []].flat();
+  if (!list.length) continue;
+  b.photos = list.map(({ note, retrieved, ...fields }) => fields);
+  b.photo = b.photos[0]; // kept for code that shows a single photo
+  const seen = new Set();
+  for (const photo of list) {
+    if (!photo.sourceUrl || seen.has(photo.sourceUrl)) continue;
+    seen.add(photo.sourceUrl);
+    b.sources.push({ field: 'photo', url: photo.sourceUrl, retrieved: photo.retrieved });
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -524,8 +532,36 @@ if (existsSync(editsDir)) {
   }
 }
 
+// ---------------------------------------------------------------------------
+// 8. Official campus map (건물안내): room directories, estimated floors,
+//    and a line about the offices in each description.
+// ---------------------------------------------------------------------------
+
+const campusmapUrl = new URL('data-raw/official/campusmap.json', ROOT);
+if (existsSync(campusmapUrl)) {
+  const campusmap = JSON.parse(await readFile(campusmapUrl, 'utf8'));
+  const allRooms = campusmap.buildings.flatMap((page) =>
+    page.rooms.map((r) => ({ ...r, pageBuildingId: matchBuilding(page.name, buildings) })),
+  );
+  const prefixTable = buildPrefixTable(buildings);
+  let total = 0;
+  for (const b of buildings) {
+    const { floorDirectory, floors, added, offices } = mergeDirectory(b, allRooms, prefixTable);
+    if (!added && floors === b.floors) continue;
+    b.floorDirectory = floorDirectory;
+    b.floors = floors;
+    total += added;
+    const line = officesSentence(offices);
+    if (line && b.description?.en && !b.description.en.includes(line.en)) {
+      b.description = { en: `${b.description.en} ${line.en}`, ko: `${b.description.ko} ${line.ko}` };
+    }
+    b.sources.push({ field: 'floorDirectory', url: campusmap.source, retrieved: campusmap.retrieved });
+  }
+  console.log(`campus map: ${total} official rooms added to floor directories`);
+}
+
 await writeFile(new URL('src/data/campus.json', ROOT), `${JSON.stringify(campus)}\n`);
-await writeFile(new URL('src/data/courses.json', ROOT), '[]\n');
+// Courses are built separately per semester: npm run courses:build.
 // Details for VERIFY.md and DATA-REPORT.md (estimated links, dropped paths…).
 await writeFile(
   new URL('data-raw/build-report.json', ROOT),

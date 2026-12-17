@@ -1,0 +1,16 @@
+{
+  "_note": "Room prefixes from the course timetable that the campus room-code table doesn't know. No official source explains them, so these are best guesses (student project) and marked as such in source; correct them when you know better. Off-campus places (송- = Songdo campus, 임상실습/병원… = hospital, 외부실습) and rooms without a building (교수연구실, 실습실) are left unmatched on purpose.",
+  "aliases": [
+    { "prefix": "하-", "buildingId": "b-hitech", "source": "guess: 하 = 하이테크센터" },
+    { "prefix": "서-", "buildingId": "b-seoho", "source": "guess: 서 = 서호관" },
+    { "prefix": "M-", "buildingId": "b-lifelong", "source": "guess: M = 미래융합대학 (mostly evening classes)" },
+    { "prefix": "항공-", "buildingId": "b-dream", "source": "guess: 항공 labs in 김현태 인하드림센터" },
+    { "prefix": "반바-", "buildingId": "b-dream23", "source": "guess: 반도체·바이오 labs in 인하드림센터 2·3관" },
+    { "prefix": "C-", "buildingId": "b-c", "source": "guess: C = C호관" },
+    { "prefix": "법전", "buildingId": "b-law", "source": "guess: 법학전문대학원 = 로스쿨관" },
+    { "prefix": "운동장", "buildingId": "b-field", "source": "guess: 운동장 = 대운동장" },
+    { "prefix": "테니스장", "buildingId": "b-tennis", "source": "guess: 테니스장" },
+    { "prefix": "피클볼장", "buildingId": "b-tennis", "source": "guess: pickleball on the tennis courts" },
+    { "prefix": "농구장", "buildingId": "b-basketball", "source": "guess: 농구장" }
+  ]
+}
