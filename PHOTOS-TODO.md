@@ -2,13 +2,7 @@
 
 Buildings without a photo: **23** of 27. The list is a walking route starting near the main gate (about 4610 m in total).
 
-How to add a photo: save it as `public/photos/<id>.jpg` (or .png / .webp), then run
-`npm run photos:optimize && npm run data:build && npm run photos:todo`. Your photo is used
-instead of a Wikimedia Commons one and credited as "own work"; to credit someone else, add
-`{ "<id>": { "author": "…", "license": "CC BY 4.0" } }` to `data-raw/photos/own.json`.
 
-Tips: landscape (horizontal) photos work best; the panel shows them at about 16:7.
-Include the entrance if you can, so people recognise it when they arrive.
 
 | ✓ | # | Building | id | Walk from previous |
 |---|---|---|---|---|
