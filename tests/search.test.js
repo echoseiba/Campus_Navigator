@@ -1,6 +1,7 @@
 /**
  * Tests for course entries in the search index.
  */
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { buildSearchIndex, search } from '../src/utils/search.js';
 
@@ -59,5 +60,26 @@ describe('course search', () => {
 
   it('courses without a mapped room are left out', () => {
     expect(index.some((e) => e.id === 'course:OFF1000-001')).toBe(false);
+  });
+});
+
+describe('alternate names and unknown names', () => {
+  const real = JSON.parse(readFileSync(new URL('../src/data/campus.json', import.meta.url), 'utf8'));
+  const index = buildSearchIndex(real, [], labelFor);
+  const first = (query) => search(index, query)[0]?.entry.id;
+
+  it.each(['Building M', 'Building 15', '15호관', '평생교육관', 'Continuing Educaton'])(
+    '"%s" finds the Center for Continuing Education',
+    (query) => {
+      expect(first(query)).toBe('building:b-lifelong');
+    },
+  );
+
+  it('a name that matches nothing returns no result', () => {
+    expect(search(index, 'Building Z')).toEqual([]);
+  });
+
+  it('a building number is not treated as a typo of another number', () => {
+    expect(search(index, 'Building 15').map((r) => r.entry.id)).toEqual(['building:b-lifelong']);
   });
 });

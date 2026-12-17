@@ -94,7 +94,11 @@ export function matchScore(query, term) {
   const consonants = String(query).replace(/\s+/g, '');
   if (/^[ㄱ-ㅎ]+$/.test(consonants) && initialConsonants(t).includes(consonants)) return 70;
 
-  const allowed = allowedTypos(q.length);
+  // Digits must match exactly: "Building 15" is not a typo of "Building 5".
+  if (/\d/.test(q)) return 0;
+  // The generic word "building" is shared by most names, so it must not make
+  // an unknown name such as "Building Z" look like a near match.
+  const allowed = allowedTypos(q.replace(/^building/, '').length);
   if (allowed === 0) return 0;
   const typos = substringDistance(toJamo(q), toJamo(t));
   return typos <= allowed ? 55 - typos * 10 : 0;
