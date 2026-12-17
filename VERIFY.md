@@ -1,8 +1,5 @@
 # On-campus verification checklist
 
-Generated 2026-12-17 from the data. Buildings are in walking order from the main gate;
-tick what you checked and fix the data with the Map Editor (`?edit=1`) or in
-`data-raw/official/`. Set a building’s “Last verified” date in the editor when done.
 
 Legend: ☐ to check · (est.) = estimated by the build script · (OSM) = from OpenStreetMap only
 
