@@ -4,7 +4,7 @@ Walking map for Inha University Yonghyeon campus (인하대학교 용현캠퍼�
 
 Made for students who need to find buildings, offices, or rooms like `2남 212호` and get walking directions (English / 한국어).
 
-**Live demo:** [https://inha-campus-navigator.vercel.app](https://campus-navigator-alpha-navy.vercel.app/)
+**Live demo:** [link](https://campus-navigator-alpha-navy.vercel.app/)
 
 > This is a student project, not an official Inha service.
 
