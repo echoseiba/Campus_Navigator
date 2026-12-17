@@ -1,8 +1,7 @@
 # What's new
 
 ## December 2026 update
-
-This is a big one. The app now knows about the semester, has the real course timetable, and looks a lot more like a phone app.
+The app now knows about the semester, has the real course timetable, and looks a lot more like a phone app.
 
 ### New look
 
